@@ -26,7 +26,7 @@
 "Honor is dead, but I'll see what I can do."
 "Whatever I am, let it be enough."
 "A reader lives a thousand lives before he dies. The man who never reads lives only one."
-"Better to remain silent and be thought a fool than to speak and remove all doubt."
+"Better to remain silent and be thought a fool than to speak and remove all doTubt."
 "Karma is a wheel that only turns when good people push it."
 "No man is free who is not master of himself."
 "Do or do not. There is no try."
@@ -42,3 +42,4 @@
 "From everyone who has been given much, much will be demanded; and from the one who has been entrusted with much, much more will be asked."
 "No evil shall escape my sight."
 "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+"Inconvenience is the price you pay for community"
