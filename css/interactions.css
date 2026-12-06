@@ -21,8 +21,8 @@
 .resume-link            { transition: background 0.15s ease, color 0.15s ease; }
 
 /* ── Project links — Mondrian color on hover ── */
-.project-list li:nth-child(odd)  a:hover { color: var(--yellow); border-color: var(--yellow); }
-.project-list li:nth-child(even) a:hover { color: var(--black);  border-color: var(--black);  }
+.project-list li:nth-child(odd)  a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
+.project-list li:nth-child(even) a:hover { color: var(--accent, var(--black));  border-color: var(--accent, var(--black));  }
 
 /* ── Pi retry button ── */
 .pi-retry:hover { background: var(--yellow); color: var(--black); }
@@ -42,18 +42,18 @@
 .canada:hover .flag-part:last-child { animation-delay: 0.07s; }
 
 /* ── Funny pronunciation link ── */
-.funny-link:hover { color: var(--yellow); animation: bounce 0.5s ease-out; }
+.funny-link:hover { color: var(--accent, var(--yellow)); animation: bounce 0.5s ease-out; }
 
 /* ── About section inline link ── */
 .about a {
   display: inline-block;
-  color: var(--white);
+  color: var(--fg, var(--white));
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent);
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.about a:hover { color: var(--yellow); border-color: var(--yellow); animation: bounce 0.5s ease-out; }
+.about a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); animation: bounce 0.5s ease-out; }
 
 /* ── Resume link ── */
 .resume-link {
@@ -61,11 +61,11 @@
   font-family: var(--bebas);
   font-size: clamp(1rem, 1.5vw, 1.18rem);
   letter-spacing: 0.14em;
-  color: var(--black);
+  color: var(--fg, var(--black));
   text-decoration: none;
-  border: 2px solid var(--black);
+  border: 2px solid var(--fg, var(--black));
   padding: 0.38rem 1.3rem;
   margin-top: 1.75rem;
 }
 
-.resume-link:hover { background: var(--black); color: var(--white); }
+.resume-link:hover { background: var(--fg, var(--black)); color: var(--bg, var(--white)); }

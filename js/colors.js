@@ -1,0 +1,80 @@
+(function () {
+  var button = document.querySelector('.name-shuffle');
+  if (!button) return;
+
+  var STORAGE_KEY = 'portfolio_colors_v1';
+
+  // Background, text and hover colors. Every pair has at least 4.5:1 text contrast.
+  var PAIRS = [
+    ['yellow', 'black', 'blue'],
+    ['red', 'white', 'yellow'],
+    ['blue', 'white', 'yellow'],
+    ['blue', 'yellow', 'white'],
+    ['black', 'yellow', 'white'],
+    ['black', 'white', 'yellow'],
+    ['white', 'black', 'red'],
+    ['white', 'red', 'black'],
+    ['white', 'blue', 'red']
+  ];
+
+  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.github', '.linkedin', '.email', '.footer'].map(function (selector) {
+    return document.querySelector(selector);
+  });
+
+  // Sections that touch on desktop or on mobile, by index in SECTIONS.
+  var NEIGHBORS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4], [2, 3], [2, 7], [3, 4], [3, 5], [3, 6], [3, 7], [4, 5], [5, 6], [6, 7]];
+
+  // Projects, Experience and the footer touch the black pi game panel, so they never turn black.
+  var NOT_BLACK = [2, 3, 7];
+
+  function apply(choice) {
+    SECTIONS.forEach(function (section, i) {
+      var pair = PAIRS[choice[i]];
+      section.style.setProperty('--bg', 'var(--' + pair[0] + ')');
+      section.style.setProperty('--fg', 'var(--' + pair[1] + ')');
+      section.style.setProperty('--accent', 'var(--' + pair[2] + ')');
+    });
+  }
+
+  // Picks a pair for each section, avoiding the backgrounds of sections already picked next to it.
+  // Starts over in the rare case a section has no pair left.
+  function pick() {
+    var choice = [];
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var options = PAIRS.map(function (pair, p) { return p; }).filter(function (p) {
+        if (NOT_BLACK.indexOf(i) !== -1 && PAIRS[p][0] === 'black') return false;
+        return NEIGHBORS.every(function (n) {
+          var other = n[0] === i ? n[1] : n[1] === i ? n[0] : -1;
+          return other === -1 || choice[other] === undefined || PAIRS[choice[other]][0] !== PAIRS[p][0];
+        });
+      });
+      if (!options.length) return null;
+      choice.push(options[Math.floor(Math.random() * options.length)]);
+    }
+    return choice;
+  }
+
+  function shuffle() {
+    var choice = null;
+    while (!choice) choice = pick();
+
+    apply(choice);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
+    } catch (e) {
+      // Colors still change; they just won't be kept.
+    }
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    var valid = Array.isArray(saved) && saved.length === SECTIONS.length && saved.every(function (i) {
+      return PAIRS[i] !== undefined;
+    });
+    if (valid) apply(saved);
+  } catch (e) {
+    // No saved colors; keep the defaults.
+  }
+
+  button.addEventListener('click', shuffle);
+})();
