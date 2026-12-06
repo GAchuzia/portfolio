@@ -41,7 +41,6 @@
     digitsEl.innerHTML = '';
     factEl.textContent = '';
     retryBtn.hidden = true;
-    input.focus();
   }
 
   function showRandomFact() {
@@ -106,6 +105,7 @@
 
   retryBtn.addEventListener('click', function () {
     resetGame();
+    input.focus();
   });
 
   resetGame();
