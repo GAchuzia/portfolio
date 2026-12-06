@@ -4,6 +4,7 @@
 
   var CODE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
   var keys = [];
+  var words = [];
 
   // Five color changes a second for two seconds, under the three-flashes-a-second limit for
   // photosensitive visitors. People who ask for reduced motion get one shuffle instead.
@@ -20,15 +21,53 @@
     }, 200);
   }
 
+  // Wraps each word of the Konami quote ("Up", "Up", ... "A") so it can light up.
+  function wrapWords() {
+    var parts = quote.textContent.split(/\b(Up|Down|Left|Right|B|A)\b/);
+    if (parts.length !== CODE.length * 2 + 1) return;
+    quote.textContent = '';
+    parts.forEach(function (part, i) {
+      if (i % 2 === 0) {
+        quote.appendChild(document.createTextNode(part));
+        return;
+      }
+      var word = document.createElement('span');
+      word.className = 'konami-word';
+      word.textContent = part;
+      quote.appendChild(word);
+      words.push(word);
+    });
+  }
+
+  // How many keys of the code the visitor has typed so far.
+  function progress() {
+    for (var n = Math.min(keys.length, CODE.length); n > 0; n--) {
+      if (keys.slice(-n).join() === CODE.slice(0, n).join()) return n;
+    }
+    return 0;
+  }
+
+  function light(count) {
+    words.forEach(function (word, i) {
+      word.classList.toggle('konami-lit', i < count);
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
     if (quote.textContent.indexOf('Up, Up, Down, Down') === -1) return;
+
+    if (!words.length) wrapWords();
 
     keys.push(e.key.toLowerCase());
     if (keys.length > CODE.length) keys.shift();
 
-    if (keys.join() === CODE.join()) {
+    var typed = progress();
+    light(typed);
+
+    if (typed === CODE.length) {
       keys = [];
       flash();
+      setTimeout(function () { light(0); }, 2000);
     }
   });
 })();

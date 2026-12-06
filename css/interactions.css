@@ -44,6 +44,10 @@
 
 .footer .quote a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
 
+/* ── Konami quote — words light up as the code is typed ── */
+.konami-word { display: inline-block; transition: color 0.15s ease; }
+.konami-lit  { color: var(--accent, var(--yellow)); animation: letter-bounce 0.4s ease-out; }
+
 /* ── Social links — letter-spread + lift ── */
 .social-link:hover          { filter: brightness(0.9); }
 .social-link:hover span     { letter-spacing: 0.22em; transform: translateY(-3px); }
