@@ -63,7 +63,7 @@ body {
 .hero {
   grid-column: 1 / 3;
   grid-row: 1;
-  background: var(--yellow);
+  background: var(--bg, var(--yellow));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -77,15 +77,26 @@ body {
 .hero h1 {
   font-family: var(--bebas);
   font-size: clamp(3rem, min(9vw, 14vh), 8.2rem);
-  color: var(--black);
+  color: var(--fg, var(--black));
   line-height: 0.92;
   letter-spacing: 0.02em;
+}
+
+.name-shuffle {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
 }
 
 .hero .tagline {
   font-family: var(--bebas);
   font-size: clamp(0.75rem, min(1.8vw, 2vh), 1.4rem);
-  color: var(--black);
+  color: var(--fg, var(--black));
   letter-spacing: 0.2em;
   margin-top: clamp(0.3rem, 0.6vh, 0.85rem);
 }
@@ -94,8 +105,8 @@ body {
 .about {
   grid-column: 3;
   grid-row: 1 / 3;
-  background: var(--blue);
-  color: var(--white);
+  background: var(--bg, var(--blue));
+  color: var(--fg, var(--white));
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -108,8 +119,8 @@ body {
   grid-column: 1;
   grid-row: 2 / 4;
   min-height: 0;
-  background: var(--red);
-  color: var(--white);
+  background: var(--bg, var(--red));
+  color: var(--fg, var(--white));
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -124,8 +135,8 @@ body {
   grid-column: 2;
   grid-row: 2 / 4;
   min-height: 0;
-  background: var(--white);
-  color: var(--black);
+  background: var(--bg, var(--white));
+  color: var(--fg, var(--black));
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -164,34 +175,34 @@ body {
 }
 
 .github {
-  background: var(--black);
+  background: var(--bg, var(--black));
 }
 
 .github span {
-  color: var(--yellow);
+  color: var(--fg, var(--yellow));
 }
 
 .linkedin {
-  background: var(--yellow);
+  background: var(--bg, var(--yellow));
 }
 
 .linkedin span {
-  color: var(--black);
+  color: var(--fg, var(--black));
 }
 
 .email {
-  background: var(--red);
+  background: var(--bg, var(--red));
 }
 
 .email span {
-  color: var(--white);
+  color: var(--fg, var(--white));
 }
 
 /* ── Footer ── */
 .footer {
   flex-shrink: 0;
   margin-top: auto;
-  background: var(--blue);
+  background: var(--bg, var(--blue));
   padding: clamp(0.6rem, 1vh, 1.35rem) clamp(1rem, 2vw, 2rem) clamp(0.65rem, 1vh, 1.45rem);
   text-align: center;
   display: flex;
@@ -202,7 +213,7 @@ body {
 .footer .quote {
   font-family: var(--mono);
   font-size: clamp(0.7rem, 1.3vw, 1.2rem);
-  color: var(--white);
+  color: var(--fg, var(--white));
   min-height: 1.2em;
 }
 
@@ -215,15 +226,15 @@ body {
 }
 
 .about .cell-header {
-  color: var(--white);
+  color: var(--fg, var(--white));
 }
 
 .projects .cell-header {
-  color: var(--white);
+  color: var(--fg, var(--white));
 }
 
 .experience .cell-header {
-  color: var(--black);
+  color: var(--fg, var(--black));
 }
 
 .body-text {
@@ -233,7 +244,7 @@ body {
 }
 
 .about .body-text {
-  color: var(--white);
+  color: var(--fg, var(--white));
 }
 
 .project-list {
@@ -249,14 +260,14 @@ body {
 .project-list li {
   font-family: var(--mono);
   font-size: clamp(0.68rem, 1.1vw, 1.05rem);
-  color: var(--white);
+  color: var(--fg, var(--white));
   line-height: 1.6;
 }
 
 .project-list li a {
-  color: var(--white);
+  color: var(--fg, var(--white));
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
 
 .fun-panel {
@@ -398,7 +409,7 @@ body {
 .exp-list li {
   font-family: var(--mono);
   font-size: clamp(0.68rem, 1.1vw, 1.05rem);
-  color: var(--black);
+  color: var(--fg, var(--black));
   line-height: 1.6;
 }
 
