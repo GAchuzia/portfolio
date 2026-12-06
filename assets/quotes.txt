@@ -11,7 +11,7 @@
 "Hotter than a pepper no mint."
 "Quickly add another quote and push it so the commit graph stays green."
 "An array is not a pointer."
-"Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo."
+"Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo." | https://www.youtube.com/watch?v=ejgyHIClRoU
 "When you know the notes to sing, You can sing most anything!"
 "I would have lived in peace. But my enemies brought me war."
 "Not a promise, not an oath, or a malediction or a curse. Inevitable."
