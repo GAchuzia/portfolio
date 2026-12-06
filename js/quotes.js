@@ -21,24 +21,27 @@
     }
   }
 
-  function nextSeed(seed) {
-    // Simple deterministic LCG.
-    return (seed * 1664525 + 1013904223) >>> 0;
+  // Shows every quote once, in a shuffled order, before any quote repeats.
+  function nextIndex(count, state) {
+    if (!Array.isArray(state.bag) || !state.bag.length || state.count !== count) {
+      state.bag = shuffledOrder(count, state.lastIndex);
+      state.count = count;
+    }
+    return state.bag.shift();
   }
 
-  function nextIndex(linesLength, state) {
-    if (linesLength <= 1) return 0;
-
-    var seed = typeof state.seed === 'number' ? state.seed >>> 0 : (Date.now() >>> 0);
-    var candidate = 0;
-
-    do {
-      seed = nextSeed(seed);
-      candidate = seed % linesLength;
-    } while (candidate === state.lastIndex);
-
-    state.seed = seed;
-    return candidate;
+  function shuffledOrder(count, last) {
+    var order = [];
+    for (var i = 0; i < count; i++) order.push(i);
+    for (var j = count - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var swap = order[j];
+      order[j] = order[k];
+      order[k] = swap;
+    }
+    // A new round never starts with the quote shown last.
+    if (count > 1 && order[0] === last) order.push(order.shift());
+    return order;
   }
 
   fetch('assets/quotes.txt')
