@@ -43,6 +43,10 @@
     retryBtn.hidden = true;
   }
 
+  function showProgress() {
+    statusEl.textContent = "You've guessed " + index + ' digit' + (index === 1 ? '' : 's') + ' of π!';
+  }
+
   function showRandomFact() {
     if (!piFacts.length) return;
     var fact = piFacts[Math.floor(Math.random() * piFacts.length)];
@@ -63,7 +67,9 @@
     }
 
     if (raw.length < index) {
-      resetGame();
+      index = raw.length;
+      while (digitsEl.children.length > index) digitsEl.removeChild(digitsEl.lastChild);
+      showProgress();
       return;
     }
 
@@ -85,7 +91,7 @@
         })(span);
 
         index += 1;
-        statusEl.textContent = "You've guessed " + index + ' digit' + (index === 1 ? '' : 's') + ' of π!';
+        showProgress();
       } else {
         span.classList.add('pi-digit-flash-wrong');
         gameOver = true;
