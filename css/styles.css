@@ -164,11 +164,11 @@ body {
 }
 
 .github {
-  background: var(--black);
+  background: var(--white);
 }
 
 .github span {
-  color: var(--yellow);
+  color: var(--black);
 }
 
 .linkedin {
