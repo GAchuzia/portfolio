@@ -206,12 +206,6 @@ body {
   min-height: 1.2em;
 }
 
-.footer .copyright {
-  font-family: var(--mono);
-  font-size: clamp(0.65rem, 1.1vw, 0.98rem);
-  color: rgba(255, 255, 255, 0.5);
-}
-
 /* ── Shared type styles ── */
 .cell-header {
   font-family: var(--bebas);

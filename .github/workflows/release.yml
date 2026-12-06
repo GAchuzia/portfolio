@@ -14,14 +14,14 @@ jobs:
     steps:
       # 1) Checkout repo
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       # 2) Upload site files as a release asset
       - name: Zip website files
-        run: zip -r website.zip index.html style.css script.js assets/
+        run: zip -r website.zip index.html css/ js/ assets/
 
       # 3) Create GitHub Release
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: website.zip
