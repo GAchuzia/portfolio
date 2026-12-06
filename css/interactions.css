@@ -6,6 +6,13 @@
   100% { transform: translateY(0); }
 }
 
+@keyframes letter-bounce {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(-0.12em); }
+  65%  { transform: translateY(-0.05em); }
+  100% { transform: translateY(0); }
+}
+
 @keyframes social-slide {
   from { transform: translateX(-6px); opacity: 0.6; }
   to   { transform: translateX(0);    opacity: 1;   }
@@ -50,6 +57,10 @@
 /* ── Flag text — Canada (red-white-red) ── */
 .canada:hover .flag-part { color: #ec3c53; animation: bounce 0.52s ease-out; }
 .canada:hover .flag-part:last-child { animation-delay: 0.07s; }
+
+/* ── Name — each letter changes color and bounces on hover ── */
+.name-letter       { display: inline-block; transition: color 0.18s ease; }
+.name-letter:hover { color: var(--accent, var(--red)); animation: letter-bounce 0.5s ease-out; }
 
 /* ── Funny pronunciation link ── */
 .funny-link:hover { color: var(--accent, var(--yellow)); animation: bounce 0.5s ease-out; }
