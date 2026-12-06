@@ -77,4 +77,5 @@
   }
 
   button.addEventListener('click', shuffle);
+  window.shuffleColors = shuffle;
 })();
