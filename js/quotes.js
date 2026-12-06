@@ -2,7 +2,6 @@
   var el = document.getElementById('quote');
   if (!el) return;
 
-  var base = window.location.pathname.indexOf('blog/') !== -1 ? '../' : '';
   var STORAGE_KEY = 'portfolio_quote_state_v1';
 
   function readState() {
@@ -42,7 +41,7 @@
     return candidate;
   }
 
-  fetch(base + 'assets/quotes.txt')
+  fetch('assets/quotes.txt')
     .then(function (r) {
       return r.ok ? r.text() : Promise.reject();
     })
