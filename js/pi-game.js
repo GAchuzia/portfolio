@@ -28,6 +28,7 @@
     'The Greek letter π is the first letter of the word periphery and perimeter'
   ];
 
+  var START_MESSAGE = 'Start typing the digits of π after 3.';
   var index = 0;
   var gameOver = false;
 
@@ -37,9 +38,13 @@
     input.disabled = false;
     input.value = '';
     digitsEl.innerHTML = '';
+    statusEl.textContent = START_MESSAGE;
     factEl.textContent = '';
     retryBtn.hidden = true;
-    input.focus();
+  }
+
+  function showProgress() {
+    statusEl.textContent = "You've guessed " + index + ' digit' + (index === 1 ? '' : 's') + ' of π!';
   }
 
   function showRandomFact() {
@@ -57,12 +62,14 @@
     if (raw.length === 0) {
       index = 0;
       digitsEl.innerHTML = '';
-      statusEl.textContent = 'Start typing the digits of π after 3.';
+      statusEl.textContent = START_MESSAGE;
       return;
     }
 
     if (raw.length < index) {
-      resetGame();
+      index = raw.length;
+      while (digitsEl.children.length > index) digitsEl.removeChild(digitsEl.lastChild);
+      showProgress();
       return;
     }
 
@@ -84,7 +91,7 @@
         })(span);
 
         index += 1;
-        statusEl.textContent = "You've guessed " + index + ' digit' + (index === 1 ? '' : 's') + ' of π!';
+        showProgress();
       } else {
         span.classList.add('pi-digit-flash-wrong');
         gameOver = true;
@@ -104,6 +111,7 @@
 
   retryBtn.addEventListener('click', function () {
     resetGame();
+    input.focus();
   });
 
   resetGame();
