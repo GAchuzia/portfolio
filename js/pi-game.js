@@ -30,6 +30,7 @@
     'The Greek letter π is the first letter of the word periphery and perimeter'
   ];
 
+  var START_MESSAGE = 'Start typing the digits of π after 3.';
   var index = 0;
   var gameOver = false;
 
@@ -39,6 +40,7 @@
     input.disabled = false;
     input.value = '';
     digitsEl.innerHTML = '';
+    statusEl.textContent = START_MESSAGE;
     factEl.textContent = '';
     retryBtn.hidden = true;
   }
@@ -62,7 +64,7 @@
     if (raw.length === 0) {
       index = 0;
       digitsEl.innerHTML = '';
-      statusEl.textContent = 'Start typing the digits of π after 3.';
+      statusEl.textContent = START_MESSAGE;
       return;
     }
 
