@@ -41,5 +41,5 @@
 "The harder I work, the luckier I get."
 "From everyone who has been given much, much will be demanded; and from the one who has been entrusted with much, much more will be asked."
 "No evil shall escape my sight."
-"https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+"https://www.youtube.com/watch?v=dQw4w9WgXcQ" | https://www.youtube.com/watch?v=dQw4w9WgXcQ
 "Inconvenience is the price you pay for community"
