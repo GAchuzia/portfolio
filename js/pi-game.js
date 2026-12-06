@@ -19,14 +19,12 @@
     'Pi Day is celebrated on March 14th (3/14) around the world',
     'NASA engineers sometimes use just 15 digits of π for interplanetary navigation',
     'Archimedes estimated π using polygons more than 2,000 years ago',
-    'Since the exact value of π can never be calculated, we can never find the accurate area or circumference of a circle',
     'Physicist Larry Shaw started celebrating 14 March as Pi day at San Francisco’s Exploratorium science museum',
     'There is an entire writing style dedicated to π called Pilish',
     '"Cadae" is the alphabetical equivalent of the first five digits of π (3.14159)',
-    'The first 144 digits of π add up to 666',
+    'The first 144 digits of π after the decimal point add up to 666',
     'AKA "the quantity which when the diameter is multiplied by it, yields the circumference"',
-    'π is an irrational number, meaning it cannot be expressed as a fraction of two integers',
-    'As of November 2025 the most digits of π calculated is 314,000,000,000,000 digits (314 trillion), it took 110 days to compute',
+    'In 2025, π was calculated to 314 trillion digits (314,000,000,000,000), which took 110 days to compute',
     'The Greek letter π is the first letter of the word periphery and perimeter'
   ];
 
