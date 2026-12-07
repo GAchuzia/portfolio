@@ -107,6 +107,7 @@
   button.addEventListener('click', function () {
     clicked = true;
     shuffle();
+    if (window.nextQuote) window.nextQuote();
   });
   window.shuffleColors = shuffle;
 })();

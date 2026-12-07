@@ -56,7 +56,11 @@
   document.addEventListener('keydown', function (e) {
     if (quote.textContent.indexOf('Up, Up, Down, Down') === -1) return;
 
-    if (!words.length) wrapWords();
+    // The quote can change while the page is open, so wrap the words again if they were replaced.
+    if (!words.length || !words[0].isConnected) {
+      words = [];
+      wrapWords();
+    }
 
     keys.push(e.key.toLowerCase());
     if (keys.length > CODE.length) keys.shift();
