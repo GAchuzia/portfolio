@@ -29,6 +29,8 @@
   ];
 
   var START_MESSAGE = 'Start typing the digits of π after 3.';
+  var BEST_SCORE_KEY = 'portfolio_pi_best_v1';
+  var bestScore = 0;
   var index = 0;
   var gameOver = false;
 
@@ -45,6 +47,20 @@
 
   function showProgress() {
     statusEl.textContent = "You've guessed " + index + ' digit' + (index === 1 ? '' : 's') + ' of π!';
+  }
+
+  function recordBest(score) {
+    bestScore = Math.max(bestScore, score);
+    try {
+      var saved = parseInt(localStorage.getItem(BEST_SCORE_KEY), 10) || 0;
+      if (bestScore > saved) {
+        localStorage.setItem(BEST_SCORE_KEY, String(bestScore));
+      } else {
+        bestScore = saved;
+      }
+    } catch (e) {
+      // Keep this visit's best if the browser blocks storage.
+    }
   }
 
   function showRandomFact() {
@@ -96,13 +112,14 @@
         span.classList.add('pi-digit-flash-wrong');
         gameOver = true;
         input.disabled = true;
+        recordBest(index);
         var label = index === 1 ? 'digit' : 'digits';
         statusEl.innerHTML =
           'You reached <span class="pi-count">' +
           index +
           '</span> correct ' +
           label +
-          ' of π.';
+          ' of π. Your best: ' + bestScore + (bestScore === 1 ? ' digit.' : ' digits.');
         showRandomFact();
         retryBtn.hidden = false;
       }
