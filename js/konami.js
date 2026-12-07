@@ -23,19 +23,18 @@
 
   // Wraps each word of the Konami quote ("Up", "Up", ... "A") so it can light up.
   function wrapWords() {
-    var text = quote.querySelector('.quote-text') || quote;
-    var parts = text.textContent.split(/\b(Up|Down|Left|Right|B|A)\b/);
+    var parts = quote.textContent.split(/\b(Up|Down|Left|Right|B|A)\b/);
     if (parts.length !== CODE.length * 2 + 1) return;
-    text.textContent = '';
+    quote.textContent = '';
     parts.forEach(function (part, i) {
       if (i % 2 === 0) {
-        text.appendChild(document.createTextNode(part));
+        quote.appendChild(document.createTextNode(part));
         return;
       }
       var word = document.createElement('span');
       word.className = 'konami-word';
       word.textContent = part;
-      text.appendChild(word);
+      quote.appendChild(word);
       words.push(word);
     });
   }
