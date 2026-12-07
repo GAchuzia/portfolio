@@ -65,6 +65,7 @@
 /* ── Name — each letter changes color and bounces on hover ── */
 .name-letter       { display: inline-block; transition: color 0.18s ease; }
 .name-letter:hover { color: var(--accent, var(--red)); animation: letter-bounce 0.5s ease-out; }
+.name-wave .name-letter { animation: letter-bounce 0.5s ease-out calc(var(--i) * 0.05s); }
 
 /* ── Funny pronunciation link ── */
 .funny-link:hover { color: var(--accent, var(--yellow)); animation: bounce 0.5s ease-out; }

@@ -76,6 +76,26 @@
     // No saved colors; keep the defaults.
   }
 
-  button.addEventListener('click', shuffle);
+  // Now and then the name bounces, letter by letter, until someone clicks it.
+  var letters = button.querySelectorAll('.name-letter');
+  var clicked = false;
+  letters.forEach(function (letter, i) {
+    letter.style.setProperty('--i', i);
+  });
+
+  function bounceNow() {
+    if (clicked) return;
+    if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      button.classList.add('name-wave');
+      setTimeout(function () { button.classList.remove('name-wave'); }, 1500);
+    }
+    setTimeout(bounceNow, 10000 + Math.random() * 5000);
+  }
+  setTimeout(bounceNow, 6000);
+
+  button.addEventListener('click', function () {
+    clicked = true;
+    shuffle();
+  });
   window.shuffleColors = shuffle;
 })();
