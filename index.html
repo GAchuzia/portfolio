@@ -21,17 +21,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=10">
+  <link rel="stylesheet" href="css/styles.css?v=13">
   <link rel="stylesheet" href="css/interactions.css?v=12">
 </head>
 
 <body>
   <div class="portfolio">
 
-    <div class="grid">
+    <div class="grid" data-layout="original">
 
       <div class="cell hero">
-        <h1><button class="name-shuffle" type="button" title="Shuffle the colors" aria-label="Grant Achuzia"><span class="name-letter">G</span><span class="name-letter">R</span><span class="name-letter">A</span><span class="name-letter">N</span><span class="name-letter">T</span> <span class="name-letter">A</span><span class="name-letter">C</span><span class="name-letter">H</span><span class="name-letter">U</span><span class="name-letter">Z</span><span class="name-letter">I</span><span class="name-letter">A</span></button></h1>
+        <h1 aria-label="Grant Achuzia">
+          <button id="shuffle-colors" class="name-shuffle" type="button" title="Shuffle the colors" aria-label="Grant: shuffle the colors"><span class="name-letter">G</span><span class="name-letter">R</span><span class="name-letter">A</span><span class="name-letter">N</span><span class="name-letter">T</span></button>
+          <button id="shuffle-layout" class="name-shuffle" type="button" title="Shuffle the layout" aria-label="Achuzia: shuffle the layout"><span class="name-letter">A</span><span class="name-letter">C</span><span class="name-letter">H</span><span class="name-letter">U</span><span class="name-letter">Z</span><span class="name-letter">I</span><span class="name-letter">A</span></button>
+        </h1>
         <div class="tagline">ENGINEER &middot; DESIGNER &middot; HACKER</div>
       </div>
 
@@ -129,7 +132,7 @@
 
   </div>
 
-  <script src="js/colors.js?v=10"></script>
+  <script src="js/colors.js?v=13"></script>
   <script src="js/quotes.js?v=12" defer></script>
   <script src="js/pi-game.js?v=11" defer></script>
   <script src="js/konami.js?v=12" defer></script>

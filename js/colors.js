@@ -1,8 +1,11 @@
 (function () {
-  var button = document.querySelector('.name-shuffle');
-  if (!button) return;
+  var grid = document.querySelector('.grid');
+  var heading = document.querySelector('.hero h1');
+  if (!grid || !heading) return;
 
   var STORAGE_KEY = 'portfolio_colors_v1';
+  var LAYOUT_KEY = 'portfolio_layout_v1';
+  var LAYOUTS = ['original', 'sidebar', 'tall-projects'];
 
   // Background, text and hover colors. Every pair has at least 4.5:1 text contrast.
   var PAIRS = [
@@ -78,17 +81,19 @@
   }
 
   try {
+    var savedLayout = localStorage.getItem(LAYOUT_KEY);
+    if (LAYOUTS.indexOf(savedLayout) !== -1) grid.dataset.layout = savedLayout;
     var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     var valid = Array.isArray(saved) && saved.length === SECTIONS.length && saved.every(function (i) {
       return PAIRS[i] !== undefined;
     }) && PI_COLORS[PAIRS[saved[FUN_PANEL]][0]];
     if (valid) apply(saved);
   } catch (e) {
-    // No saved colors; keep the defaults.
+    // Storage is optional; the controls also work without it.
   }
 
   // Now and then the name bounces, letter by letter, until someone clicks it.
-  var letters = button.querySelectorAll('.name-letter');
+  var letters = heading.querySelectorAll('.name-letter');
   var clicked = false;
   letters.forEach(function (letter, i) {
     letter.style.setProperty('--i', i);
@@ -97,17 +102,29 @@
   function bounceNow() {
     if (clicked) return;
     if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      button.classList.add('name-wave');
-      setTimeout(function () { button.classList.remove('name-wave'); }, 1500);
+      heading.classList.add('name-wave');
+      setTimeout(function () { heading.classList.remove('name-wave'); }, 1500);
     }
     setTimeout(bounceNow, 10000 + Math.random() * 5000);
   }
   setTimeout(bounceNow, 6000);
 
-  button.addEventListener('click', function () {
+  document.getElementById('shuffle-colors').addEventListener('click', function () {
     clicked = true;
     shuffle();
     if (window.nextQuote) window.nextQuote();
+  });
+
+  document.getElementById('shuffle-layout').addEventListener('click', function () {
+    clicked = true;
+    var choices = LAYOUTS.filter(function (layout) { return layout !== grid.dataset.layout; });
+    var layout = choices[Math.floor(Math.random() * choices.length)];
+    grid.dataset.layout = layout;
+    try {
+      localStorage.setItem(LAYOUT_KEY, layout);
+    } catch (e) {
+      // Keep the layout for this visit.
+    }
   });
   window.shuffleColors = shuffle;
 })();
