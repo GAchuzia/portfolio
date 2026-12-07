@@ -279,6 +279,8 @@ body {
   color: var(--fg, var(--yellow));
   padding: clamp(0.5rem, 1vh, 1.1rem) var(--cell-px) clamp(0.5rem, 1vh, 1.2rem);
   text-align: center;
+  /* Draws the grid's black gap line along the top, where the panel meets the Projects box. */
+  box-shadow: 0 calc(-1 * var(--gap)) 0 var(--black);
 }
 
 .projects-main {
