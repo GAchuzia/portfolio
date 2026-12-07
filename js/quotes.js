@@ -44,20 +44,53 @@
     return order;
   }
 
-  function show(line) {
+  // A line is the quote, then optional parts after " | ": a URL the quote links to, and
+  // "source: <who or where> <URL>", which shows in a box when you hover the quote.
+  function parse(line) {
     var parts = line.split(' | ');
-    var quote = '"' + parts[0].replace(/^"|"$/g, '') + '"';
+    var q = { text: '"' + parts[0].replace(/^"|"$/g, '') + '"' };
+    parts.slice(1).forEach(function (part) {
+      var source = part.match(/^source:\s*(.*\S)\s+(https?:\/\/\S+)$/);
+      if (source) {
+        q.sourceName = source[1];
+        q.sourceUrl = source[2];
+      } else if (/^https?:\/\//.test(part)) {
+        q.link = part;
+      }
+    });
+    return q;
+  }
+
+  function newTabLink(href, text) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = text;
+    return a;
+  }
+
+  function show(line) {
+    var q = parse(line);
     el.textContent = '';
-    if (parts[1]) {
-      var link = document.createElement('a');
-      link.href = parts[1];
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = quote;
-      el.appendChild(link);
-    } else {
-      el.textContent = quote;
-    }
+
+    var text = q.link ? newTabLink(q.link, q.text) : document.createElement('span');
+    text.className = 'quote-text';
+    text.textContent = q.text;
+    el.appendChild(text);
+    if (!q.sourceUrl) return;
+
+    var box = document.createElement('span');
+    box.className = 'quote-source';
+    box.id = 'quote-source';
+    box.setAttribute('role', 'tooltip');
+    var site = new URL(q.sourceUrl).hostname.replace(/^(www|en)\./, '');
+    box.appendChild(document.createTextNode(q.sourceName + ' · '));
+    box.appendChild(newTabLink(q.sourceUrl, site + ' ↗'));
+    el.appendChild(box);
+
+    text.setAttribute('aria-describedby', box.id);
+    if (!q.link) text.tabIndex = 0;
   }
 
   fetch('assets/quotes.txt')
