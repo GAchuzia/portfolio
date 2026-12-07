@@ -46,10 +46,12 @@ body {
 /* ── Main grid ── */
 .grid {
   flex: 1;
-  min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr 0.72fr;
-  grid-template-rows: auto minmax(0, 1.3fr) minmax(0, 2fr);
+  /* Rows fill the window in a 1.3 : 2 ratio but never get shorter than their content, so the page
+     grows instead of cutting text off. The fractions add up to 1 so a growing page adds only what
+     the content needs. */
+  grid-template-rows: auto minmax(min-content, 0.394fr) minmax(min-content, 0.606fr);
   gap: var(--gap);
   background: var(--black);
 }
