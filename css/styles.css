@@ -48,32 +48,12 @@ body {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr 0.72fr;
-  grid-template-areas:
-    "hero     hero       about"
-    "projects experience about"
-    "projects experience social";
   /* Rows fill the window in a 1.3 : 2 ratio but never get shorter than their content, so the page
      grows instead of cutting text off. The fractions add up to 1 so a growing page adds only what
      the content needs. */
   grid-template-rows: auto minmax(min-content, 0.394fr) minmax(min-content, 0.606fr);
   gap: var(--gap);
   background: var(--black);
-}
-
-.grid[data-layout="sidebar"] {
-  grid-template-columns: 0.85fr 1.15fr 1fr;
-  grid-template-areas:
-    "about  hero       hero"
-    "about  experience projects"
-    "social experience projects";
-}
-
-.grid[data-layout="tall-projects"] {
-  grid-template-columns: 1.1fr 1fr 0.9fr;
-  grid-template-areas:
-    "projects hero       hero"
-    "projects experience about"
-    "projects experience social";
 }
 
 .cell {
@@ -83,7 +63,8 @@ body {
 
 /* ── Hero ── */
 .hero {
-  grid-area: hero;
+  grid-column: 1 / 3;
+  grid-row: 1;
   background: var(--bg, var(--yellow));
   display: flex;
   flex-direction: column;
@@ -124,7 +105,8 @@ body {
 
 /* ── About ── */
 .about {
-  grid-area: about;
+  grid-column: 3;
+  grid-row: 1 / 3;
   background: var(--bg, var(--blue));
   color: var(--fg, var(--white));
   text-align: center;
@@ -136,7 +118,8 @@ body {
 
 /* ── Projects ── */
 .projects {
-  grid-area: projects;
+  grid-column: 1;
+  grid-row: 2 / 4;
   min-height: 0;
   background: var(--bg, var(--red));
   color: var(--fg, var(--white));
@@ -151,7 +134,8 @@ body {
 
 /* ── Experience ── */
 .experience {
-  grid-area: experience;
+  grid-column: 2;
+  grid-row: 2 / 4;
   min-height: 0;
   background: var(--bg, var(--white));
   color: var(--fg, var(--black));
@@ -165,7 +149,8 @@ body {
 
 /* ── Social column ── */
 .social-col {
-  grid-area: social;
+  grid-column: 3;
+  grid-row: 3;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -462,16 +447,13 @@ body {
     gap: var(--gap);
   }
 
-  .grid[data-layout="sidebar"] .experience { order: 1; }
-  .grid[data-layout="sidebar"] .projects { order: 2; }
-  .grid[data-layout="tall-projects"] .about { order: 1; }
-  .grid[data-layout="tall-projects"] .social-col { order: 2; }
-
   .hero,
   .about,
   .projects,
   .experience,
   .social-col {
+    grid-column: unset;
+    grid-row: unset;
     min-height: unset;
     width: 100%;
     overflow: visible;
