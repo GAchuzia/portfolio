@@ -48,6 +48,60 @@
 .konami-word { display: inline-block; transition: color 0.15s ease; }
 .konami-lit  { color: var(--accent, var(--yellow)); animation: letter-bounce 0.4s ease-out; }
 
+/* ── Quote source — a box above the quote on hover or focus, a line under it on touch screens ── */
+.footer .quote { position: relative; }
+
+.quote-source {
+  position: absolute;
+  bottom: calc(100% + 0.7rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: max-content;
+  max-width: min(90vw, 34rem);
+  padding: 0.45rem 0.75rem;
+  background: var(--black);
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  font-size: clamp(0.65rem, 0.9vw, 0.85rem);
+  line-height: 1.4;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+/* The arrow, and an invisible strip so the mouse can move from the quote up into the box. */
+.quote-source::before { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 7px solid transparent; border-top-color: var(--yellow); }
+.quote-source::after  { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 0.9rem; }
+
+.quote-text:hover + .quote-source,
+.quote-text:focus-visible + .quote-source,
+.quote-source:hover,
+.quote-source:focus-within { visibility: visible; opacity: 1; }
+
+.footer .quote .quote-source a       { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent); }
+.footer .quote .quote-source a:hover { color: var(--white); border-color: var(--white); }
+
+@media (hover: none) {
+  .quote-source {
+    position: static;
+    display: block;
+    transform: none;
+    width: auto;
+    max-width: none;
+    margin-top: 0.3rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    opacity: 0.75;
+    visibility: visible;
+  }
+
+  .quote-source::before,
+  .quote-source::after { content: none; }
+}
+
 /* ── Social links — letter-spread + lift ── */
 .social-link:hover          { filter: brightness(0.9); }
 .social-link:hover span     { letter-spacing: 0.22em; transform: translateY(-3px); }

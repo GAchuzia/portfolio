@@ -4,34 +4,34 @@
 "Why spend hours doing something I can spend weeks automating?"
 "Open a PR to add quotes to my website!"
 "Can you tell I like Mondrian art?"
-"Up, Up, Down, Down, Left, Right, Left, Right, B, A."
+"Up, Up, Down, Down, Left, Right, Left, Right, B, A." | source: The Konami Code, from Gradius (1986) https://en.wikipedia.org/wiki/Konami_Code
 "Easy life now, hard life later. Work smart now, easy life sooner."
 "A moving mind is always fed. At rest, mine eats itself."
 "Matter, how tiny my share. Time, how brief my allotment. Fate, how small my role to play. Self, all that can be mastered."
 "Hotter than a pepper no mint."
 "Quickly add another quote and push it so the commit graph stays green."
 "An array is not a pointer."
-"Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo." | https://www.youtube.com/watch?v=ejgyHIClRoU
-"When you know the notes to sing, You can sing most anything!"
+"Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo." | https://www.youtube.com/watch?v=ejgyHIClRoU | source: William J. Rapaport (1972) https://en.wikipedia.org/wiki/Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo
+"When you know the notes to sing, You can sing most anything!" | source: Do-Re-Mi, The Sound of Music (1959) https://en.wikipedia.org/wiki/Do-Re-Mi
 "I would have lived in peace. But my enemies brought me war."
 "Not a promise, not an oath, or a malediction or a curse. Inevitable."
-"Let those who worship evils might,"
-"With great power, comes great responsibility."
-"But still, like air, I'll rise."
-"In brightest day, in darkest night,"
+"Let those who worship evils might," | source: The Green Lantern oath, DC Comics https://en.wikipedia.org/wiki/Green_Lantern
+"With great power, comes great responsibility." | source: Amazing Fantasy #15, the first Spider-Man story (1962) https://en.wikipedia.org/wiki/With_great_power_comes_great_responsibility
+"But still, like air, I'll rise." | source: Maya Angelou, Still I Rise (1978) https://en.wikiquote.org/wiki/Maya_Angelou
+"In brightest day, in darkest night," | source: The Green Lantern oath, DC Comics https://en.wikipedia.org/wiki/Green_Lantern
 "Say one thing for Logen Ninefingers, say he's a survivor"
-"In the beginning the Universe was created. This has made a lot of people very angry and been widely regarded as a bad move."
-"Light a man a fire, and he's warm for a night. Light a man on fire, and he's warm for the rest of his life."
-"Death is lighter than a feather. Duty, heavier than a mountain."
+"In the beginning the Universe was created. This has made a lot of people very angry and been widely regarded as a bad move." | source: Douglas Adams, The Restaurant at the End of the Universe (1980) https://en.wikiquote.org/wiki/The_Hitchhiker%27s_Guide_to_the_Galaxy
+"Light a man a fire, and he's warm for a night. Light a man on fire, and he's warm for the rest of his life." | source: Terry Pratchett, Jingo (1997) https://en.wikiquote.org/wiki/Discworld
+"Death is lighter than a feather. Duty, heavier than a mountain." | source: Japanese proverb, from the Imperial Rescript to Soldiers and Sailors (1882) https://en.wikiquote.org/wiki/Robert_Jordan
 "Honor is dead, but I'll see what I can do."
 "Whatever I am, let it be enough."
-"A reader lives a thousand lives before he dies. The man who never reads lives only one."
+"A reader lives a thousand lives before he dies. The man who never reads lives only one." | source: George R. R. Martin, A Dance with Dragons (2011) https://en.wikiquote.org/wiki/A_Song_of_Ice_and_Fire
 "Better to remain silent and be thought a fool than to speak and remove all doubt."
 "Karma is a wheel that only turns when good people push it."
-"No man is free who is not master of himself."
-"Do or do not. There is no try."
-"Not all those who wander are lost."
-"Beware my power... Green Lantern's light!" 
+"No man is free who is not master of himself." | source: Epictetus, Fragment 35 (disputed) https://en.wikiquote.org/wiki/Epictetus
+"Do or do not. There is no try." | source: Yoda, The Empire Strikes Back (1980) https://en.wikiquote.org/wiki/Star_Wars_Episode_V:_The_Empire_Strikes_Back
+"Not all those who wander are lost." | source: J. R. R. Tolkien, The Fellowship of the Ring (1954) https://en.wikipedia.org/wiki/All_that_is_gold_does_not_glitter
+"Beware my power... Green Lantern's light!" | source: The Green Lantern oath, DC Comics https://en.wikipedia.org/wiki/Green_Lantern
 "Pad kid poured curd pulled cod."
 "The sixth sick sheik's sixth sheep's sick."
 "Gig whip."
@@ -39,7 +39,7 @@
 "How can a clam cram in a clean cream can?"
 "Death begets death begets death."
 "The harder I work, the luckier I get."
-"From everyone who has been given much, much will be demanded; and from the one who has been entrusted with much, much more will be asked."
-"No evil shall escape my sight."
+"From everyone who has been given much, much will be demanded; and from the one who has been entrusted with much, much more will be asked." | source: Luke 12:48 (NIV) https://www.biblegateway.com/passage/?search=Luke%2012%3A48&version=NIV
+"No evil shall escape my sight." | source: The Green Lantern oath, DC Comics https://en.wikipedia.org/wiki/Green_Lantern
 "https://www.youtube.com/watch?v=dQw4w9WgXcQ" | https://www.youtube.com/watch?v=dQw4w9WgXcQ
 "Inconvenience is the price you pay for community"
