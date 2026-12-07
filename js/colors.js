@@ -17,15 +17,22 @@
     ['white', 'blue', 'red']
   ];
 
-  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.github', '.linkedin', '.email', '.footer'].map(function (selector) {
+  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.github', '.linkedin', '.email', '.footer', '.fun-panel'].map(function (selector) {
     return document.querySelector(selector);
   });
 
   // Sections that touch on desktop or on mobile, by index in SECTIONS.
-  var NEIGHBORS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4], [2, 3], [2, 7], [3, 4], [3, 5], [3, 6], [3, 7], [4, 5], [5, 6], [6, 7]];
+  var NEIGHBORS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4], [2, 3], [2, 7], [2, 8], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [4, 5], [5, 6], [6, 7], [7, 8]];
 
-  // Projects, Experience and the footer touch the black pi game panel, so they never turn black.
-  var NOT_BLACK = [2, 3, 7];
+  // The pi game's correct and wrong digit colors for each background the game panel can have,
+  // all at least 4.5:1. A wrong digit can't read as red on red, so the panel is never red.
+  var FUN_PANEL = 8;
+  var PI_COLORS = {
+    black: ['#52e38a', '#ff7070'],
+    blue: ['#9ff5c1', '#ffb3b3'],
+    white: ['#0b5d28', '#a50e1f'],
+    yellow: ['#0b5d28', '#7f0a17']
+  };
 
   function apply(choice) {
     SECTIONS.forEach(function (section, i) {
@@ -33,6 +40,10 @@
       section.style.setProperty('--bg', 'var(--' + pair[0] + ')');
       section.style.setProperty('--fg', 'var(--' + pair[1] + ')');
       section.style.setProperty('--accent', 'var(--' + pair[2] + ')');
+      if (i === FUN_PANEL) {
+        section.style.setProperty('--pi-correct', PI_COLORS[pair[0]][0]);
+        section.style.setProperty('--pi-wrong', PI_COLORS[pair[0]][1]);
+      }
     });
   }
 
@@ -42,7 +53,7 @@
     var choice = [];
     for (var i = 0; i < SECTIONS.length; i++) {
       var options = PAIRS.map(function (pair, p) { return p; }).filter(function (p) {
-        if (NOT_BLACK.indexOf(i) !== -1 && PAIRS[p][0] === 'black') return false;
+        if (i === FUN_PANEL && !PI_COLORS[PAIRS[p][0]]) return false;
         return NEIGHBORS.every(function (n) {
           var other = n[0] === i ? n[1] : n[1] === i ? n[0] : -1;
           return other === -1 || choice[other] === undefined || PAIRS[choice[other]][0] !== PAIRS[p][0];
@@ -70,7 +81,7 @@
     var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     var valid = Array.isArray(saved) && saved.length === SECTIONS.length && saved.every(function (i) {
       return PAIRS[i] !== undefined;
-    });
+    }) && PI_COLORS[PAIRS[saved[FUN_PANEL]][0]];
     if (valid) apply(saved);
   } catch (e) {
     // No saved colors; keep the defaults.

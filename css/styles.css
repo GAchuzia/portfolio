@@ -273,8 +273,8 @@ body {
 .fun-panel {
   width: calc(100% + 2 * var(--cell-px));
   margin: 0 calc(-1 * var(--cell-px)) calc(-1 * var(--cell-py));
-  background: var(--black);
-  color: var(--yellow);
+  background: var(--bg, var(--black));
+  color: var(--fg, var(--yellow));
   padding: clamp(0.5rem, 1vh, 1.1rem) var(--cell-px) clamp(0.5rem, 1vh, 1.2rem);
   text-align: center;
 }
@@ -298,12 +298,12 @@ body {
 .fun-panel .cell-header {
   font-size: clamp(1.1rem, 2.2vw, 2.1rem);
   margin-bottom: clamp(0.15rem, 0.35vh, 0.5rem);
-  color: var(--yellow);
+  color: var(--fg, var(--yellow));
 }
 
 .fun-subtitle {
   font-family: var(--mono);
-  color: var(--yellow);
+  color: var(--fg, var(--yellow));
   font-size: clamp(0.65rem, 1vw, 1rem);
   line-height: 1.4;
   margin-bottom: clamp(0.2rem, 0.45vh, 0.65rem);
@@ -312,7 +312,7 @@ body {
 
 .pi-input {
   width: 100%;
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--fg, var(--yellow));
   border-radius: 0;
   background: var(--white);
   color: var(--black);
@@ -323,7 +323,7 @@ body {
 }
 
 .pi-input:focus {
-  box-shadow: 0 0 0 2px rgba(255, 199, 44, 0.35);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg, var(--yellow)) 35%, transparent);
 }
 
 .pi-status {
@@ -331,13 +331,13 @@ body {
   min-height: 1.3em;
   font-family: var(--mono);
   font-size: clamp(0.65rem, 1.1vw, 1.05rem);
-  color: var(--white);
+  color: var(--fg, var(--white));
   text-align: center;
   line-height: 1.4;
 }
 
 .pi-status .pi-count {
-  color: var(--yellow);
+  color: var(--accent, var(--yellow));
   font-weight: 700;
 }
 
@@ -347,19 +347,19 @@ body {
   font-family: var(--mono);
   font-size: clamp(0.7rem, 1.2vw, 1.15rem);
   letter-spacing: 0.01em;
-  color: var(--white);
+  color: var(--fg, var(--white));
   word-break: break-word;
   text-align: left;
   line-height: 1.45;
 }
 
 .pi-digit-flash-correct {
-  color: #52e38a;
+  color: var(--pi-correct, #52e38a);
   font-weight: 700;
 }
 
 .pi-digit-flash-wrong {
-  color: #ff7070;
+  color: var(--pi-wrong, #ff7070);
   font-weight: 700;
 }
 
@@ -372,10 +372,10 @@ body {
 
 .pi-retry {
   flex: 0 0 auto;
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--fg, var(--yellow));
   border-radius: 0;
   background: transparent;
-  color: var(--yellow);
+  color: var(--fg, var(--yellow));
   font-family: var(--bebas);
   letter-spacing: 0.08em;
   font-size: 1.05rem;
@@ -388,7 +388,7 @@ body {
   min-height: 1.3em;
   font-family: var(--mono);
   font-size: clamp(0.62rem, 1vw, 0.95rem);
-  color: rgba(255, 255, 255, 0.86);
+  color: color-mix(in srgb, var(--fg, var(--white)) 86%, transparent);
   line-height: 1.4;
   text-align: center;
 }

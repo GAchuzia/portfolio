@@ -32,7 +32,7 @@
 .project-list li:nth-child(even) a:hover { color: var(--accent, var(--black));  border-color: var(--accent, var(--black));  }
 
 /* ── Pi retry button ── */
-.pi-retry:hover { background: var(--yellow); color: var(--black); }
+.pi-retry:hover { background: var(--fg, var(--yellow)); color: var(--bg, var(--black)); }
 
 /* ── Footer quote link ── */
 .footer .quote a {
