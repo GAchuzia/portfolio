@@ -93,9 +93,9 @@
       button.classList.add('name-wave');
       setTimeout(function () { button.classList.remove('name-wave'); }, 1500);
     }
-    setTimeout(bounceNow, 10000 + Math.random() * 5000);
+    setTimeout(bounceNow, 4000 + Math.random() * 1000);
   }
-  setTimeout(bounceNow, 6000);
+  setTimeout(bounceNow, 4000);
 
   button.addEventListener('click', function () {
     clicked = true;
