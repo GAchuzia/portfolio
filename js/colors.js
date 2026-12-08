@@ -34,6 +34,24 @@
     yellow: ['#0b5d28', '#7f0a17']
   };
 
+  // Tic-tac-toe's empty squares, X's, O's and winning row each get one of these colors, with a letter
+  // color of at least 4.5:1. Black is left out so no square blends into the board's black lines.
+  var BOARD_INK = { white: 'black', red: 'white', blue: 'white', yellow: 'black' };
+
+  function shuffleBoard() {
+    var colors = Object.keys(BOARD_INK);
+    for (var i = colors.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var swap = colors[i];
+      colors[i] = colors[j];
+      colors[j] = swap;
+    }
+    ['empty', 'x', 'o', 'win'].forEach(function (role, i) {
+      SECTIONS[FUN_PANEL].style.setProperty('--ttt-' + role, 'var(--' + colors[i] + ')');
+      SECTIONS[FUN_PANEL].style.setProperty('--ttt-' + role + '-ink', 'var(--' + BOARD_INK[colors[i]] + ')');
+    });
+  }
+
   function apply(choice) {
     SECTIONS.forEach(function (section, i) {
       var pair = PAIRS[choice[i]];
@@ -70,6 +88,7 @@
     while (!choice) choice = pick();
 
     apply(choice);
+    shuffleBoard();
   }
 
   // First-time visitors see the default colors, and every visit after that starts with new ones.

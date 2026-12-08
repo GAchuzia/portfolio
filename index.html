@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=15">
-  <link rel="stylesheet" href="css/interactions.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/interactions.css?v=14">
 </head>
 
 <body>
@@ -69,15 +69,27 @@
 
         <section class="fun-panel" data-pi-game>
           <div class="cell-header">SOMETHING FUN</div>
-          <p class="fun-subtitle">How Many Digits of Pi Do You Know?</p>
-          <div id="pi-status" class="pi-status" aria-live="polite"></div>
-          <div id="pi-digits" class="pi-digits" aria-live="polite"></div>
-          <div class="pi-entry-row">
-            <input id="pi-input" class="pi-input" type="text" inputmode="numeric" autocomplete="off"
-              placeholder="Type digits after 3." aria-label="Type digits of pi after three point">
-            <button id="pi-retry" class="pi-retry" type="button" hidden>Try Again</button>
+          <div class="game-picks" role="group" aria-label="Pick a game">
+            <button class="game-pick" type="button" data-game="pi" aria-pressed="true">Pi</button>
+            <button class="game-pick" type="button" data-game="tic-tac-toe" aria-pressed="false">Tic-Tac-Toe</button>
           </div>
-          <p id="pi-fact" class="pi-fact" aria-live="polite"></p>
+          <div data-game-panel="pi">
+            <p class="fun-subtitle">How Many Digits of Pi Do You Know?</p>
+            <div id="pi-status" class="pi-status" aria-live="polite"></div>
+            <div id="pi-digits" class="pi-digits" aria-live="polite"></div>
+            <div class="pi-entry-row">
+              <input id="pi-input" class="pi-input" type="text" inputmode="numeric" autocomplete="off"
+                placeholder="Type digits after 3." aria-label="Type digits of pi after three point">
+              <button id="pi-retry" class="pi-retry" type="button" hidden>Try Again</button>
+            </div>
+            <p id="pi-fact" class="pi-fact" aria-live="polite"></p>
+          </div>
+          <div data-game-panel="tic-tac-toe" hidden>
+            <p class="fun-subtitle">Can You Beat Me at Tic-Tac-Toe?</p>
+            <div id="ttt-board" class="ttt-board" role="group" aria-label="Tic-tac-toe board"></div>
+            <p id="ttt-status" class="visually-hidden" aria-live="polite"></p>
+            <button id="ttt-again" class="ttt-again" type="button" hidden>Play Again</button>
+          </div>
         </section>
       </div>
 
@@ -129,9 +141,11 @@
 
   </div>
 
-  <script src="js/colors.js?v=16"></script>
+  <script src="js/colors.js?v=17"></script>
   <script src="js/quotes.js?v=12" defer></script>
   <script src="js/pi-game.js?v=11" defer></script>
+  <script src="js/game-picker.js?v=1" defer></script>
+  <script src="js/tic-tac-toe.js?v=1" defer></script>
   <script src="js/konami.js?v=12" defer></script>
 </body>
 

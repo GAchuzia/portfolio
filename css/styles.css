@@ -377,7 +377,9 @@ body {
   gap: 0.5rem;
 }
 
-.pi-retry {
+.pi-retry,
+.game-pick,
+.ttt-again {
   flex: 0 0 auto;
   border: 2px solid var(--fg, var(--yellow));
   border-radius: 0;
@@ -403,6 +405,79 @@ body {
 .pi-digits::before {
   content: "3.";
   margin-right: 0.2rem;
+}
+
+.game-picks {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(0.2rem, 0.45vh, 0.65rem);
+}
+
+.game-pick[aria-pressed="true"] {
+  background: var(--fg, var(--yellow));
+  color: var(--bg, var(--black));
+}
+
+/* ── Tic-tac-toe: a small Mondrian board drawn with the grid's black lines ── */
+.ttt-board {
+  width: calc(4.2 * var(--title-size));
+  margin: clamp(0.2rem, 0.45vh, 0.55rem) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  padding: var(--gap);
+  background: var(--black);
+}
+
+.ttt-cell {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: var(--ttt-empty, var(--white));
+  color: var(--ttt-empty-ink, var(--black));
+  font-family: var(--bebas);
+  font-size: var(--title-size);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ttt-cell:not(:empty),
+.ttt-over .ttt-cell {
+  cursor: default;
+}
+
+.ttt-x {
+  background: var(--ttt-x, var(--red));
+  color: var(--ttt-x-ink, var(--white));
+}
+
+.ttt-o {
+  background: var(--ttt-o, var(--blue));
+  color: var(--ttt-o-ink, var(--white));
+}
+
+.ttt-win {
+  background: var(--ttt-win, var(--yellow));
+  color: var(--ttt-win-ink, var(--black));
+}
+
+.ttt-again {
+  margin-top: clamp(0.3rem, 0.6vh, 0.75rem);
+}
+
+/* Read by screen readers but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .exp-list {
@@ -498,5 +573,13 @@ body {
 
   .hero .tagline {
     font-size: max(0.8rem, 3.5vw);
+  }
+
+  .ttt-board {
+    width: calc(6.5 * var(--title-size));
+  }
+
+  .ttt-cell {
+    font-size: calc(1.5 * var(--title-size));
   }
 }

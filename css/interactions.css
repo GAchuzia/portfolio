@@ -23,6 +23,8 @@
 .social-link span       { display: inline-block; transition: letter-spacing 0.2s ease, transform 0.18s ease; }
 .project-list li a      { transition: color 0.15s ease, border-color 0.15s ease; }
 .pi-retry               { transition: background 0.15s ease, color 0.15s ease; }
+.game-pick, .ttt-again  { transition: background 0.15s ease, color 0.15s ease; }
+.ttt-cell               { transition: background 0.15s ease; }
 .funny-link             { display: inline-block; transition: color 0.18s ease; }
 .flag-part              { display: inline-block; transition: color 0.2s ease; }
 .resume-link            { transition: background 0.15s ease, color 0.15s ease; }
@@ -31,8 +33,13 @@
 .project-list li:nth-child(odd)  a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
 .project-list li:nth-child(even) a:hover { color: var(--accent, var(--black));  border-color: var(--accent, var(--black));  }
 
-/* ── Pi retry button ── */
-.pi-retry:hover { background: var(--fg, var(--yellow)); color: var(--bg, var(--black)); }
+/* ── Game buttons ── */
+.pi-retry:hover,
+.game-pick:hover,
+.ttt-again:hover { background: var(--fg, var(--yellow)); color: var(--bg, var(--black)); }
+
+/* ── Tic-tac-toe — an empty square takes a hint of your X color ── */
+.ttt-board:not(.ttt-over) .ttt-cell:empty:hover { background: color-mix(in srgb, var(--ttt-x, var(--red)) 25%, var(--ttt-empty, var(--white))); }
 
 /* ── Footer quote link ── */
 .footer .quote a {
