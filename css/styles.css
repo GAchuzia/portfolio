@@ -17,6 +17,10 @@
   --mono: "Space Mono", monospace;
   --cell-px: clamp(1rem, 2.25vw, 2.25rem);
   --cell-py: clamp(0.85rem, 1.8vh, 2rem);
+  /* One size for every section's text and one for every section's title. Both grow with the window,
+     and on desktop they follow its height too so the grid keeps its shape. */
+  --text-size: max(0.68rem, min(1.2vw, 2vh));
+  --title-size: max(1.3rem, min(3.25vw, 5.5vh));
 }
 
 html,
@@ -78,7 +82,7 @@ body {
 
 .hero h1 {
   font-family: var(--bebas);
-  font-size: clamp(3rem, min(9vw, 14vh), 8.2rem);
+  font-size: max(3rem, min(9vw, 14vh));
   color: var(--fg, var(--black));
   line-height: 0.92;
   letter-spacing: 0.02em;
@@ -97,7 +101,7 @@ body {
 
 .hero .tagline {
   font-family: var(--bebas);
-  font-size: clamp(0.75rem, min(1.8vw, 2vh), 1.4rem);
+  font-size: max(0.75rem, min(1.8vw, 2vh));
   color: var(--fg, var(--black));
   letter-spacing: 0.2em;
   margin-top: clamp(0.3rem, 0.6vh, 0.85rem);
@@ -172,7 +176,7 @@ body {
 
 .social-link span {
   font-family: var(--bebas);
-  font-size: clamp(1rem, 2.2vw, 2.1rem);
+  font-size: max(1rem, 2.2vw);
   letter-spacing: 0.12em;
 }
 
@@ -214,7 +218,7 @@ body {
 
 .footer .quote {
   font-family: var(--mono);
-  font-size: clamp(0.7rem, 1.3vw, 1.2rem);
+  font-size: var(--text-size);
   color: var(--fg, var(--white));
   min-height: 1.2em;
 }
@@ -222,7 +226,7 @@ body {
 /* ── Shared type styles ── */
 .cell-header {
   font-family: var(--bebas);
-  font-size: clamp(1.3rem, 3.25vw, 2.95rem);
+  font-size: var(--title-size);
   letter-spacing: 0.1em;
   margin-bottom: clamp(0.4rem, 1.2vh, 1.5rem);
 }
@@ -241,7 +245,7 @@ body {
 
 .body-text {
   font-family: var(--mono);
-  font-size: clamp(0.68rem, 1.2vw, 1.1rem);
+  font-size: var(--text-size);
   line-height: 1.65;
 }
 
@@ -261,7 +265,7 @@ body {
 
 .project-list li {
   font-family: var(--mono);
-  font-size: clamp(0.68rem, 1.1vw, 1.05rem);
+  font-size: var(--text-size);
   color: var(--fg, var(--white));
   line-height: 1.6;
 }
@@ -300,7 +304,6 @@ body {
 }
 
 .fun-panel .cell-header {
-  font-size: clamp(1.1rem, 2.2vw, 2.1rem);
   margin-bottom: clamp(0.15rem, 0.35vh, 0.5rem);
   color: var(--fg, var(--yellow));
 }
@@ -308,7 +311,7 @@ body {
 .fun-subtitle {
   font-family: var(--mono);
   color: var(--fg, var(--yellow));
-  font-size: clamp(0.65rem, 1vw, 1rem);
+  font-size: var(--text-size);
   line-height: 1.4;
   margin-bottom: clamp(0.2rem, 0.45vh, 0.65rem);
   text-align: center;
@@ -321,7 +324,7 @@ body {
   background: var(--white);
   color: var(--black);
   font-family: var(--mono);
-  font-size: clamp(0.7rem, 1vw, 1rem);
+  font-size: var(--text-size);
   padding: 0.38rem 0.55rem;
   outline: none;
 }
@@ -334,7 +337,7 @@ body {
   margin-top: clamp(0.2rem, 0.45vh, 0.55rem);
   min-height: 1.3em;
   font-family: var(--mono);
-  font-size: clamp(0.65rem, 1.1vw, 1.05rem);
+  font-size: var(--text-size);
   color: var(--fg, var(--white));
   text-align: center;
   line-height: 1.4;
@@ -349,7 +352,7 @@ body {
   margin-top: clamp(0.15rem, 0.35vh, 0.42rem);
   min-height: 1.3em;
   font-family: var(--mono);
-  font-size: clamp(0.7rem, 1.2vw, 1.15rem);
+  font-size: var(--text-size);
   letter-spacing: 0.01em;
   color: var(--fg, var(--white));
   word-break: break-word;
@@ -382,7 +385,7 @@ body {
   color: var(--fg, var(--yellow));
   font-family: var(--bebas);
   letter-spacing: 0.08em;
-  font-size: 1.05rem;
+  font-size: max(1.05rem, var(--text-size));
   padding: 0.28rem 0.75rem;
   cursor: pointer;
 }
@@ -391,7 +394,7 @@ body {
   margin-top: clamp(0.15rem, 0.45vh, 0.6rem);
   min-height: 1.3em;
   font-family: var(--mono);
-  font-size: clamp(0.62rem, 1vw, 0.95rem);
+  font-size: var(--text-size);
   color: color-mix(in srgb, var(--fg, var(--white)) 86%, transparent);
   line-height: 1.4;
   text-align: center;
@@ -412,7 +415,7 @@ body {
 
 .exp-list li {
   font-family: var(--mono);
-  font-size: clamp(0.68rem, 1.1vw, 1.05rem);
+  font-size: var(--text-size);
   color: var(--fg, var(--black));
   line-height: 1.6;
 }
@@ -425,14 +428,9 @@ body {
   font-style: italic;
 }
 
-/* ── About: most text in the narrowest column, so on desktop its type also scales with window height ── */
+/* ── About: most text in the narrowest column, so on desktop its lines sit closer together ── */
 @media (min-width: 701px) {
-  .about .cell-header {
-    font-size: clamp(1.3rem, min(3.25vw, 5.5vh), 2.95rem);
-  }
-
   .about .body-text {
-    font-size: clamp(0.68rem, min(1.2vw, 2vh), 1.1rem);
     line-height: 1.5;
   }
 }
@@ -489,24 +487,16 @@ body {
     min-height: 58px;
   }
 
+  :root {
+    --text-size: max(0.82rem, 3.2vw);
+    --title-size: max(1.5rem, 7vw);
+  }
+
   .hero h1 {
-    font-size: clamp(2.5rem, 11vw, 4rem);
+    font-size: max(2.5rem, 11vw);
   }
 
   .hero .tagline {
-    font-size: clamp(0.8rem, 3.5vw, 1rem);
-  }
-
-  .cell-header {
-    font-size: clamp(1.5rem, 7vw, 2.4rem);
-  }
-
-  .body-text {
-    font-size: clamp(0.82rem, 3.2vw, 1rem);
-  }
-
-  .project-list li,
-  .exp-list li {
-    font-size: clamp(0.82rem, 3.2vw, 1rem);
+    font-size: max(0.8rem, 3.5vw);
   }
 }

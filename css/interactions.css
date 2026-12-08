@@ -85,7 +85,7 @@
 .resume-link {
   display: inline-block;
   font-family: var(--bebas);
-  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-size: max(1rem, 1.5vw);
   letter-spacing: 0.14em;
   color: var(--fg, var(--black));
   text-decoration: none;
