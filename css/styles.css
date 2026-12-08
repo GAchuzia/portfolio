@@ -626,3 +626,10 @@ body {
     font-size: calc(1.5 * var(--title-size));
   }
 }
+
+/* ── Touch screens: iPhones and iPads zoom into a text box under 16px when it's tapped ── */
+@media (pointer: coarse) {
+  .pi-input {
+    font-size: max(1rem, var(--text-size));
+  }
+}
