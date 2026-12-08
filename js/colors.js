@@ -99,15 +99,13 @@
     // Without storage, every visit keeps the default colors.
   }
 
-  // Now and then the name bounces, letter by letter, until someone clicks it.
+  // Every 4 to 5 seconds the name bounces, letter by letter.
   var letters = button.querySelectorAll('.name-letter');
-  var clicked = false;
   letters.forEach(function (letter, i) {
     letter.style.setProperty('--i', i);
   });
 
   function bounceNow() {
-    if (clicked) return;
     if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       button.classList.add('name-wave');
       setTimeout(function () { button.classList.remove('name-wave'); }, 1500);
@@ -117,7 +115,6 @@
   setTimeout(bounceNow, 4000);
 
   button.addEventListener('click', function () {
-    clicked = true;
     shuffle();
     if (window.nextQuote) window.nextQuote();
   });
