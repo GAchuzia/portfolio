@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Page not found · Grant Achuzia</title>
+  <link rel="icon" type="image/png" href="/assets/Artwork.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <!-- GitHub Pages shows this page for any missing address, so every link starts at the site root. -->
+  <link rel="stylesheet" href="/css/styles.css?v=18">
+  <style>
+    .lost {
+      width: 100%;
+      min-height: calc(100vh - 2 * var(--gap));
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 1fr auto;
+      gap: var(--gap);
+    }
+
+    .lost > * {
+      padding: var(--cell-py) var(--cell-px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lost-code {
+      grid-row: 1 / 3;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: var(--bebas);
+      font-size: max(6rem, min(24vw, 40vh));
+      line-height: 0.9;
+    }
+
+    .lost-text {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .lost-home {
+      min-height: 25vh;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--bebas);
+      font-size: var(--title-size);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: filter 0.15s ease;
+    }
+
+    .lost-home:hover {
+      filter: brightness(0.9);
+    }
+
+    @media (max-width: 700px) {
+      .lost {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .lost-code {
+        grid-row: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="lost">
+    <div class="lost-code" aria-hidden="true">404</div>
+    <div class="lost-text">
+      <h1 class="cell-header">PAGE NOT FOUND</h1>
+      <p class="body-text">There's nothing at this address. It may have moved, or the link has a typo.</p>
+    </div>
+    <a class="lost-home" href="/">BACK HOME →</a>
+  </main>
+</body>
+
+</html>
