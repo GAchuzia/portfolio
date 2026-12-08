@@ -24,6 +24,8 @@
 .project-list li a      { transition: color 0.15s ease, border-color 0.15s ease; }
 .pi-retry               { transition: background 0.15s ease, color 0.15s ease; }
 .game-pick, .ttt-again  { transition: background 0.15s ease, color 0.15s ease; }
+.word-reveal            { transition: background 0.15s ease, color 0.15s ease; }
+.word-credit a          { transition: color 0.15s ease, border-color 0.15s ease; }
 .ttt-cell               { transition: background 0.15s ease; }
 .funny-link             { display: inline-block; transition: color 0.18s ease; }
 .flag-part              { display: inline-block; transition: color 0.2s ease; }
@@ -36,7 +38,8 @@
 /* ── Game buttons ── */
 .pi-retry:hover,
 .game-pick:hover,
-.ttt-again:hover { background: var(--fg, var(--yellow)); color: var(--bg, var(--black)); }
+.ttt-again:hover,
+.word-reveal:hover { background: var(--fg, var(--yellow)); color: var(--bg, var(--black)); }
 
 /* ── Tic-tac-toe — an empty square takes a hint of your X color ── */
 .ttt-board:not(.ttt-over) .ttt-cell:empty:hover { background: color-mix(in srgb, var(--ttt-x, var(--red)) 25%, var(--ttt-empty, var(--white))); }
@@ -50,6 +53,9 @@
 }
 
 .footer .quote a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
+
+/* ── Word of the day credit links ── */
+.word-credit a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
 
 /* ── Konami quote — words light up as the code is typed ── */
 .konami-word { display: inline-block; transition: color 0.15s ease; }

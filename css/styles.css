@@ -379,7 +379,8 @@ body {
 
 .pi-retry,
 .game-pick,
-.ttt-again {
+.ttt-again,
+.word-reveal {
   flex: 0 0 auto;
   border: 2px solid var(--fg, var(--yellow));
   border-radius: 0;
@@ -463,8 +464,50 @@ body {
   color: var(--ttt-win-ink, var(--black));
 }
 
-.ttt-again {
+.ttt-again,
+.word-reveal {
   margin-top: clamp(0.3rem, 0.6vh, 0.75rem);
+}
+
+/* ── Word of the day ── */
+.word-game {
+  container-type: inline-size;
+}
+
+.word-name {
+  margin-top: clamp(0.2rem, 0.45vh, 0.55rem);
+  font-family: var(--bebas);
+  /* Long words shrink until they fit on one line. */
+  font-size: min(var(--title-size), calc(190cqi / var(--letters, 1)));
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.word-kind,
+.word-meaning {
+  font-family: var(--mono);
+  font-size: var(--text-size);
+  line-height: 1.4;
+  color: var(--fg, var(--white));
+}
+
+.word-kind {
+  font-style: italic;
+}
+
+.word-meaning {
+  margin-top: clamp(0.2rem, 0.45vh, 0.55rem);
+}
+
+.word-credit {
+  margin-top: 0.3rem;
+  color: color-mix(in srgb, var(--fg, var(--white)) 86%, transparent);
+}
+
+.word-credit a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent);
 }
 
 /* Read by screen readers but not shown. */

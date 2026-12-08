@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=16">
-  <link rel="stylesheet" href="css/interactions.css?v=14">
+  <link rel="stylesheet" href="css/styles.css?v=17">
+  <link rel="stylesheet" href="css/interactions.css?v=15">
 </head>
 
 <body>
@@ -72,6 +72,7 @@
           <div class="game-picks" role="group" aria-label="Pick a game">
             <button class="game-pick" type="button" data-game="pi" aria-pressed="true">Pi</button>
             <button class="game-pick" type="button" data-game="tic-tac-toe" aria-pressed="false">Tic-Tac-Toe</button>
+            <button class="game-pick" type="button" data-game="word" aria-pressed="false">Word</button>
           </div>
           <div data-game-panel="pi">
             <p class="fun-subtitle">How Many Digits of Pi Do You Know?</p>
@@ -89,6 +90,16 @@
             <div id="ttt-board" class="ttt-board" role="group" aria-label="Tic-tac-toe board"></div>
             <p id="ttt-status" class="visually-hidden" aria-live="polite"></p>
             <button id="ttt-again" class="ttt-again" type="button" hidden>Play Again</button>
+          </div>
+          <div class="word-game" data-game-panel="word" hidden>
+            <p class="fun-subtitle">Do You Know Today's Word?</p>
+            <p id="word-name" class="word-name"></p>
+            <p id="word-kind" class="word-kind"></p>
+            <button id="word-reveal" class="word-reveal" type="button" hidden>Show Meaning</button>
+            <div id="word-meaning" class="word-meaning" tabindex="-1" hidden>
+              <p id="word-definition"></p>
+              <p class="word-credit">From <a id="word-source" href="https://en.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionary</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+            </div>
           </div>
         </section>
       </div>
@@ -146,6 +157,7 @@
   <script src="js/pi-game.js?v=11" defer></script>
   <script src="js/game-picker.js?v=1" defer></script>
   <script src="js/tic-tac-toe.js?v=1" defer></script>
+  <script src="js/word-of-the-day.js?v=1" defer></script>
   <script src="js/konami.js?v=12" defer></script>
 </body>
 
