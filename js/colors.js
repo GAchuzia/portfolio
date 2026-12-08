@@ -2,7 +2,7 @@
   var button = document.querySelector('.name-shuffle');
   if (!button) return;
 
-  var STORAGE_KEY = 'portfolio_colors_v1';
+  var STORAGE_KEY = 'portfolio_visited_v1';
 
   // Background, text and hover colors. Every pair has at least 4.5:1 text contrast.
   var PAIRS = [
@@ -70,21 +70,14 @@
     while (!choice) choice = pick();
 
     apply(choice);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
-    } catch (e) {
-      // Colors still change; they just won't be kept.
-    }
   }
 
+  // First-time visitors see the default colors, and every visit after that starts with new ones.
   try {
-    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    var valid = Array.isArray(saved) && saved.length === SECTIONS.length && saved.every(function (i) {
-      return PAIRS[i] !== undefined;
-    }) && PI_COLORS[PAIRS[saved[FUN_PANEL]][0]];
-    if (valid) apply(saved);
+    if (localStorage.getItem(STORAGE_KEY)) shuffle();
+    else localStorage.setItem(STORAGE_KEY, '1');
   } catch (e) {
-    // No saved colors; keep the defaults.
+    // Without storage, every visit keeps the default colors.
   }
 
   // Now and then the name bounces, letter by letter, until someone clicks it.
