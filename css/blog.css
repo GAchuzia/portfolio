@@ -77,6 +77,10 @@
   margin-top: clamp(0.5rem, 1.5vh, 1rem);
 }
 
+.page-head .visually-hidden + .meta {
+  margin-top: 0;
+}
+
 .page-head .meta a {
   color: inherit;
   text-decoration: none;
