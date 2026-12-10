@@ -1,7 +1,7 @@
 ---
 title: "Write Like Nobody's Reading"
 date: 2026-12-10 14:34 -0500
-description: Sometimes no one is
+description: It's good mental exercise
 ---
 
 This is going to be a very short first article. No promises that I'll do this regularly, but I sure will try.
