@@ -1,0 +1,33 @@
+---
+layout: blog
+---
+<header class="page-head" data-section>
+  <h1>{{ page.title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y · %-I:%M %p %Z" | upcase }}</time></p>
+</header>
+
+<article class="article" data-section>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+
+<nav class="post-nav" aria-label="Posts">
+  {%- if page.previous %}
+  <a href="{{ page.previous.url }}" class="social-link post-prev" data-section>
+    <span>PREVIOUS</span>
+    <small>{{ page.previous.title }}</small>
+  </a>
+  {%- else %}
+  <div class="post-prev" aria-hidden="true" data-section></div>
+  {%- endif %}
+  <a href="/blog/" class="social-link all-posts" data-section><span>ALL POSTS</span></a>
+  {%- if page.next %}
+  <a href="{{ page.next.url }}" class="social-link post-next" data-section>
+    <span>NEXT</span>
+    <small>{{ page.next.title }}</small>
+  </a>
+  {%- else %}
+  <div class="post-next" aria-hidden="true" data-section></div>
+  {%- endif %}
+</nav>
