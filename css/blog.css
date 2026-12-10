@@ -15,13 +15,13 @@
 }
 
 .blog-nav > *,
-.all-posts {
+.post-nav > * {
   min-height: clamp(44px, 7vh, 72px);
 }
 
 .blog-nav .social-link span,
 .blog-shuffle,
-.all-posts span {
+.post-nav .social-link span {
   font-size: max(1.1rem, 1.6vw);
 }
 
@@ -209,13 +209,38 @@
   max-width: 100%;
 }
 
-/* ── All posts tile ── */
-.all-posts {
-  flex: 0 0 auto;
-  background: var(--bg, var(--blue));
+/* ── Previous, All posts and Next tiles. A post with no older or newer post keeps an empty tile. ── */
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--gap);
 }
 
-.all-posts span {
+.post-nav .social-link {
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.75rem var(--cell-px);
+  text-align: center;
+}
+
+.post-nav small {
+  font-family: var(--mono);
+  font-size: max(0.75rem, var(--text-size));
+  line-height: 1.4;
+}
+
+.post-prev {
+  background: var(--bg, var(--yellow));
+  color: var(--fg, var(--black));
+}
+
+.all-posts {
+  background: var(--bg, var(--blue));
+  color: var(--fg, var(--white));
+}
+
+.post-next {
+  background: var(--bg, var(--red));
   color: var(--fg, var(--white));
 }
 
@@ -227,14 +252,24 @@
   }
 
   .blog-nav > *,
-  .all-posts {
+  .post-nav > * {
     min-height: 52px;
   }
 
   .blog-nav .social-link span,
   .blog-shuffle,
-  .all-posts span {
+  .post-nav .social-link span {
     font-size: 1.15rem;
+  }
+
+  /* Previous and Next side by side, with All posts below them. */
+  .post-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .all-posts {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .prose {
