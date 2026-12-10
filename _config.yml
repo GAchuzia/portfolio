@@ -1,8 +1,13 @@
 # GitHub Pages builds the blog from this file with Jekyll. Pages without front matter, like the home
 # page, are copied as they are.
 title: Grant Achuzia
+author: Grant Achuzia
 url: https://gachuzia.com
 timezone: America/Toronto
+
+# Writes the blog's feed to /feed.xml for RSS readers.
+plugins:
+  - jekyll-feed
 
 defaults:
   - scope:
