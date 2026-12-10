@@ -57,7 +57,7 @@
 
 .page-head h1 {
   font-family: var(--bebas);
-  font-size: max(2.6rem, min(7vw, 11vh));
+  font-size: max(2rem, min(4.5vw, 7.5vh));
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 0.95;
