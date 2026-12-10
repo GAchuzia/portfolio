@@ -18,7 +18,7 @@ jobs:
 
       # 2) Upload site files as a release asset
       - name: Zip website files
-        run: zip -r website.zip index.html css/ js/ assets/
+        run: zip -r website.zip index.html 404.html css/ js/ assets/ blog/ _layouts/ _posts/ _config.yml
 
       # 3) Create GitHub Release
       - name: Create Release
