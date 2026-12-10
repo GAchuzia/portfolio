@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} · Grant Achuzia</title>
+  {%- if page.description %}
+  <meta name="description" content="{{ page.description }}">
+  {%- endif %}
+  <link rel="icon" type="image/png" href="/assets/Artwork.png">
+  <link rel="apple-touch-icon" href="/assets/Artwork.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=19">
+  <link rel="stylesheet" href="/css/interactions.css?v=16">
+  <link rel="stylesheet" href="/css/blog.css?v=1">
+</head>
+
+<body>
+  <div class="blog-page">
+    <nav class="blog-nav" aria-label="Site">
+      <a href="/" class="social-link blog-home" data-section><span>HOME</span></a>
+      {%- capture blog_letters %}<span class="name-letter">B</span><span class="name-letter">L</span><span class="name-letter">O</span><span class="name-letter">G</span>{% endcapture %}
+      {%- if page.layout == "post" %}
+      <a href="/blog/" class="blog-shuffle" aria-label="Blog" data-section>{{ blog_letters }}</a>
+      {%- else %}
+      <button class="blog-shuffle" type="button" title="Shuffle the colors" aria-label="Blog" data-section>{{ blog_letters }}</button>
+      {%- endif %}
+    </nav>
+
+    {{ content }}
+  </div>
+
+  <script src="/js/blog-colors.js?v=1"></script>
+</body>
+
+</html>

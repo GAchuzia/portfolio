@@ -1,0 +1,243 @@
+/* ── Blog pages: the list and each post. The colors, fonts and gaps come from styles.css. ── */
+.blog-page {
+  width: 100%;
+  min-height: calc(100vh - 2 * var(--gap));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ── Navbar: Home and Blog ── */
+.blog-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.blog-nav > *,
+.all-posts {
+  min-height: clamp(44px, 7vh, 72px);
+}
+
+.blog-nav .social-link span,
+.blog-shuffle,
+.all-posts span {
+  font-size: max(1.1rem, 1.6vw);
+}
+
+.blog-home {
+  background: var(--bg, var(--yellow));
+}
+
+.blog-home span {
+  color: var(--fg, var(--black));
+}
+
+.blog-shuffle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--bebas);
+  letter-spacing: 0.12em;
+  background: var(--bg, var(--red));
+  color: var(--fg, var(--white));
+}
+
+/* ── Title block ── */
+.page-head {
+  background: var(--bg, var(--black));
+  color: var(--fg, var(--yellow));
+  text-align: center;
+  padding: clamp(1.25rem, 5vh, 3.5rem) var(--cell-px);
+}
+
+.page-head h1 {
+  font-family: var(--bebas);
+  font-size: max(2.6rem, min(7vw, 11vh));
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+}
+
+.page-head .meta {
+  font-family: var(--mono);
+  font-size: max(0.8rem, var(--text-size));
+  letter-spacing: 0.08em;
+  margin-top: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+/* ── Post list: one block, a line between posts ── */
+.post-list {
+  list-style: none;
+  flex: 1;
+  background: var(--bg, var(--white));
+  color: var(--fg, var(--black));
+  padding: 0 var(--cell-px);
+}
+
+.post-list li {
+  border-bottom: 2px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.post-list a {
+  display: grid;
+  grid-template-columns: minmax(12rem, 22%) 1fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: clamp(1rem, 2.6vh, 1.75rem) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-list time,
+.post-list .summary,
+.post-list .empty {
+  font-family: var(--mono);
+  font-size: max(0.8rem, var(--text-size));
+}
+
+.post-list time {
+  letter-spacing: 0.04em;
+}
+
+.post-list .title {
+  display: block;
+  font-family: var(--bebas);
+  font-size: max(1.5rem, 2.4vw);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  transition: color 0.15s ease;
+}
+
+.post-list .summary {
+  display: block;
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+
+.post-list a:hover .title {
+  color: var(--accent, var(--red));
+}
+
+.post-list .empty {
+  padding: clamp(1rem, 2.6vh, 1.75rem) 0;
+}
+
+/* ── Post body ── */
+.article {
+  flex: 1;
+  background: var(--bg, var(--white));
+  color: var(--fg, var(--black));
+  padding: clamp(1.5rem, 5vh, 3.5rem) var(--cell-px);
+}
+
+.prose {
+  max-width: 68ch;
+  margin: 0 auto;
+  font-family: var(--mono);
+  font-size: max(0.95rem, min(1.05vw, 1.9vh));
+  line-height: 1.75;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose blockquote {
+  margin-bottom: 1.2em;
+}
+
+.prose h2,
+.prose h3 {
+  font-family: var(--bebas);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin: 1.6em 0 0.5em;
+}
+
+.prose h2 {
+  font-size: 2em;
+}
+
+.prose h3 {
+  font-size: 1.5em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent, var(--red));
+}
+
+.prose code {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  background: var(--black);
+  color: var(--yellow);
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  line-height: 1.6;
+  /* Outlines the block so it still stands out when the post's background is black. */
+  box-shadow: 0 0 0 2px var(--fg, var(--black));
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose blockquote {
+  border-left: 6px solid var(--accent, var(--red));
+  padding-left: 1em;
+  font-style: italic;
+}
+
+.prose img {
+  max-width: 100%;
+}
+
+/* ── All posts tile ── */
+.all-posts {
+  flex: 0 0 auto;
+  background: var(--bg, var(--blue));
+}
+
+.all-posts span {
+  color: var(--fg, var(--white));
+}
+
+/* ── Mobile ── */
+@media (max-width: 700px) {
+  .post-list a {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .blog-nav > *,
+  .all-posts {
+    min-height: 52px;
+  }
+
+  .blog-nav .social-link span,
+  .blog-shuffle,
+  .all-posts span {
+    font-size: 1.15rem;
+  }
+
+  .prose {
+    font-size: 0.92rem;
+  }
+}

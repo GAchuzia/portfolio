@@ -1,0 +1,27 @@
+---
+layout: blog
+title: Blog
+description: Posts by Grant Achuzia.
+---
+<header class="page-head" data-section>
+  <h1>BLOG</h1>
+  <p class="meta">{{ site.posts.size }} {% if site.posts.size == 1 %}POST{% else %}POSTS{% endif %}</p>
+</header>
+
+<ul class="post-list" data-section>
+  {%- for post in site.posts %}
+  <li>
+    <a href="{{ post.url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y · %-I:%M %p" | upcase }}</time>
+      <span class="post-text">
+        <span class="title">{{ post.title }}</span>
+        {%- if post.description %}
+        <span class="summary">{{ post.description }}</span>
+        {%- endif %}
+      </span>
+    </a>
+  </li>
+  {%- else %}
+  <li class="empty">No posts yet.</li>
+  {%- endfor %}
+</ul>
