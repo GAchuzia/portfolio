@@ -21,6 +21,8 @@
      and on desktop they follow its height too so the grid keeps its shape. */
   --text-size: max(0.68rem, min(1.2vw, 2vh));
   --title-size: max(1.3rem, min(3.25vw, 5.5vh));
+  --link-min: clamp(40px, 5.5vh, 72px);
+  --link-row: max(var(--link-min), 14.6vh);
 }
 
 html,
@@ -52,10 +54,10 @@ body {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr 0.72fr;
-  /* Rows fill the window in a 1.3 : 2 ratio but never get shorter than their content, so the page
-     grows instead of cutting text off. The fractions add up to 1 so a growing page adds only what
-     the content needs. */
-  grid-template-rows: auto minmax(min-content, 0.394fr) minmax(min-content, 0.606fr);
+  /* Each link row is 14.6vh, the height the links had when three of them shared one row, so every
+     link is the same height. The row between them fills the rest of the window but never gets
+     shorter than its content, so the page grows instead of cutting text off. */
+  grid-template-rows: auto var(--link-row) minmax(min-content, 1fr) repeat(3, var(--link-row));
   gap: var(--gap);
   background: var(--black);
 }
@@ -110,7 +112,7 @@ body {
 /* ── About ── */
 .about {
   grid-column: 3;
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
   background: var(--bg, var(--blue));
   color: var(--fg, var(--white));
   text-align: center;
@@ -123,7 +125,7 @@ body {
 /* ── Projects ── */
 .projects {
   grid-column: 1;
-  grid-row: 2 / 4;
+  grid-row: 2 / 7;
   min-height: 0;
   background: var(--bg, var(--red));
   color: var(--fg, var(--white));
@@ -139,7 +141,7 @@ body {
 /* ── Experience ── */
 .experience {
   grid-column: 2;
-  grid-row: 2 / 4;
+  grid-row: 3 / 7;
   min-height: 0;
   background: var(--bg, var(--white));
   color: var(--fg, var(--black));
@@ -154,10 +156,10 @@ body {
 /* ── Social column ── */
 .social-col {
   grid-column: 3;
-  grid-row: 3;
+  grid-row: 4 / 7;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: subgrid;
   gap: var(--gap);
   align-items: stretch;
   background: transparent;
@@ -171,7 +173,7 @@ body {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  min-height: clamp(40px, 5.5vh, 72px);
+  min-height: var(--link-min);
 }
 
 .social-link span {
@@ -201,6 +203,30 @@ body {
 }
 
 .email span {
+  color: var(--fg, var(--white));
+}
+
+/* ── Resume and Blog, side by side above Experience ── */
+.top-links {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  gap: var(--gap);
+}
+
+.resume {
+  background: var(--bg, var(--blue));
+}
+
+.resume span {
+  color: var(--fg, var(--white));
+}
+
+.blog {
+  background: var(--bg, var(--red));
+}
+
+.blog span {
   color: var(--fg, var(--white));
 }
 
@@ -567,6 +593,7 @@ body {
   .about,
   .projects,
   .experience,
+  .top-links,
   .social-col {
     grid-column: unset;
     grid-row: unset;
@@ -594,7 +621,9 @@ body {
     margin-top: 1rem;
   }
 
+  .top-links,
   .social-col {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     background: transparent;

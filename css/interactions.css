@@ -29,7 +29,6 @@
 .ttt-cell               { transition: background 0.15s ease; }
 .funny-link             { display: inline-block; transition: color 0.18s ease; }
 .flag-part              { display: inline-block; transition: color 0.2s ease; }
-.resume-link            { transition: background 0.15s ease, color 0.15s ease; }
 
 /* ── Project links — Mondrian color on hover ── */
 .project-list li:nth-child(odd)  a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
@@ -93,18 +92,3 @@
 }
 
 .about a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); animation: bounce 0.5s ease-out; }
-
-/* ── Resume link ── */
-.resume-link {
-  display: inline-block;
-  font-family: var(--bebas);
-  font-size: max(1rem, 1.5vw);
-  letter-spacing: 0.14em;
-  color: var(--fg, var(--black));
-  text-decoration: none;
-  border: 2px solid var(--fg, var(--black));
-  padding: 0.38rem 1.3rem;
-  margin-top: 1.75rem;
-}
-
-.resume-link:hover { background: var(--fg, var(--black)); color: var(--bg, var(--white)); }

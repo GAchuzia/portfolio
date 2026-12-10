@@ -17,12 +17,12 @@
     ['white', 'blue', 'red']
   ];
 
-  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.github', '.linkedin', '.email', '.footer', '.fun-panel'].map(function (selector) {
+  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.github', '.linkedin', '.email', '.footer', '.fun-panel', '.resume', '.blog'].map(function (selector) {
     return document.querySelector(selector);
   });
 
   // Sections that touch on desktop or on mobile, by index in SECTIONS.
-  var NEIGHBORS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4], [2, 3], [2, 7], [2, 8], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [4, 5], [5, 6], [6, 7], [7, 8]];
+  var NEIGHBORS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4], [2, 3], [2, 7], [2, 8], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [4, 5], [5, 6], [6, 7], [7, 8], [0, 9], [2, 9], [3, 9], [8, 9], [0, 10], [1, 10], [3, 10], [9, 10]];
 
   // The pi game's correct and wrong digit colors for each background the game panel can have,
   // all at least 4.5:1. A wrong digit can't read as red on red, so the panel is never red.
