@@ -2,7 +2,7 @@
   var button = document.querySelector('.blog-shuffle');
   if (!button) return;
 
-  var STORAGE_KEY = 'portfolio_visited_v1';
+  var STORAGE_KEY = 'blog_colors_v1';
 
   // The home page's background, text and hover colors (js/colors.js). Every pair has at least 4.5:1 text contrast.
   var PAIRS = [
@@ -20,52 +20,68 @@
   // Long text is hard to read on red or blue, so a post's body only gets one of these backgrounds.
   var READING = ['white', 'yellow', 'black'];
 
-  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  // Every section on the blog's pages, by its last class. The blog page has the first four, and a post has the rest.
+  var SECTIONS = ['blog-home', 'blog-shuffle', 'page-head', 'post-list', 'article', 'post-prev', 'all-posts', 'post-next'];
 
-  // Two sections touch when an edge of one is a grid line away from an edge of the other.
+  // Sections that touch on desktop or on mobile.
+  var NEIGHBORS = [
+    ['blog-home', 'blog-shuffle'], ['blog-home', 'page-head'], ['blog-shuffle', 'page-head'],
+    ['page-head', 'post-list'], ['page-head', 'article'],
+    ['article', 'post-prev'], ['article', 'all-posts'], ['article', 'post-next'],
+    ['post-prev', 'all-posts'], ['all-posts', 'post-next'], ['post-prev', 'post-next']
+  ];
+
   function touch(a, b) {
-    var line = 10;
-    var sideBySide = a.top < b.bottom && b.top < a.bottom;
-    var stacked = a.left < b.right && b.left < a.right;
-    return (stacked && (Math.abs(a.bottom - b.top) <= line || Math.abs(b.bottom - a.top) <= line)) ||
-      (sideBySide && (Math.abs(a.right - b.left) <= line || Math.abs(b.right - a.left) <= line));
-  }
-
-  // Picks a pair for each section, avoiding the backgrounds of sections already picked that touch it.
-  // Starts over in the rare case a section has no pair left.
-  function pick(rects) {
-    var choice = [];
-    for (var i = 0; i < sections.length; i++) {
-      var options = PAIRS.filter(function (pair) {
-        if (sections[i].classList.contains('article') && READING.indexOf(pair[0]) === -1) return false;
-        return choice.every(function (other, j) {
-          return other[0] !== pair[0] || !touch(rects[i], rects[j]);
-        });
-      });
-      if (!options.length) return null;
-      choice.push(options[Math.floor(Math.random() * options.length)]);
-    }
-    return choice;
-  }
-
-  function shuffle() {
-    var rects = sections.map(function (section) { return section.getBoundingClientRect(); });
-    var choice = null;
-    while (!choice) choice = pick(rects);
-
-    sections.forEach(function (section, i) {
-      section.style.setProperty('--bg', 'var(--' + choice[i][0] + ')');
-      section.style.setProperty('--fg', 'var(--' + choice[i][1] + ')');
-      section.style.setProperty('--accent', 'var(--' + choice[i][2] + ')');
+    return NEIGHBORS.some(function (n) {
+      return (n[0] === a && n[1] === b) || (n[0] === b && n[1] === a);
     });
   }
 
-  // As on the home page, first-time visitors see the default colors and every visit after that starts with new ones.
+  // Picks a pair for every section, avoiding the backgrounds of sections already picked that touch it.
+  // Starts over in the rare case a section has no pair left.
+  function pick() {
+    var colors = {};
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var name = SECTIONS[i];
+      var options = PAIRS.filter(function (pair) {
+        if (name === 'article' && READING.indexOf(pair[0]) === -1) return false;
+        return Object.keys(colors).every(function (other) {
+          return colors[other][0] !== pair[0] || !touch(name, other);
+        });
+      });
+      if (!options.length) return null;
+      colors[name] = options[Math.floor(Math.random() * options.length)];
+    }
+    return colors;
+  }
+
+  function apply(colors) {
+    document.querySelectorAll('[data-section]').forEach(function (section) {
+      var pair = colors[section.classList[section.classList.length - 1]];
+      if (!pair) return;
+      section.style.setProperty('--bg', 'var(--' + pair[0] + ')');
+      section.style.setProperty('--fg', 'var(--' + pair[1] + ')');
+      section.style.setProperty('--accent', 'var(--' + pair[2] + ')');
+    });
+  }
+
+  function shuffle() {
+    var colors = null;
+    while (!colors) colors = pick();
+    apply(colors);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(colors));
+    } catch (e) {
+      // Without storage, the new colors last until the next page.
+    }
+  }
+
+  // The colors stay the same from page to page, and only change when Blog is clicked. Until then, they're the defaults.
   try {
-    if (localStorage.getItem(STORAGE_KEY)) shuffle();
-    else localStorage.setItem(STORAGE_KEY, '1');
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) apply(saved);
   } catch (e) {
-    // Without storage, every visit keeps the default colors.
+    // Without storage, every page keeps the default colors.
   }
 
   // Every 4 to 5 seconds the word Blog bounces, letter by letter.
@@ -83,6 +99,6 @@
   }
   setTimeout(bounceNow, 4000);
 
-  // On a post, Blog is a link to the blog page, which opens in new colors.
-  if (button.tagName === 'BUTTON') button.addEventListener('click', shuffle);
+  // On the blog page, Blog shuffles the colors. On a post, it also opens the blog page, which loads the new colors.
+  button.addEventListener('click', shuffle);
 })();
