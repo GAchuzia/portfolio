@@ -54,10 +54,7 @@
 
   // The titles under the name. Each shuffle shows three different ones, kept to 34 characters
   // so the line never wraps on a phone.
-  var TITLES = [
-    'ENGINEER', 'DESIGNER', 'HACKER', 'DEVELOPER', 'BUILDER', 'TINKERER', 'DEBUGGER', 'SYSTEMS NERD',
-    'NEOVIM USER', 'WRITER', 'BOOKWORM', 'VOLLEYBALLER', 'JOKESTER', 'PI RECITER', 'MATHLETE'
-  ];
+  var TITLES = ['ENGINEER', 'DESIGNER', 'HACKER', 'DEVELOPER', 'BUILDER', 'TINKERER', 'DEBUGGER', 'WRITER', 'BOOKWORM'];
   var MAX_TAGLINE = 34;
   var tagline = document.querySelector('.hero .tagline');
 
