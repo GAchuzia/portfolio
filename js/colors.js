@@ -17,7 +17,7 @@
     ['white', 'blue', 'red']
   ];
 
-  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.blog', '.social-icons', '.resume', '.footer', '.fun-panel'].map(function (selector) {
+  var SECTIONS = ['.hero', '.about', '.projects', '.experience', '.blog', '.resume', '.social-icons', '.footer', '.fun-panel'].map(function (selector) {
     return document.querySelector(selector);
   });
 

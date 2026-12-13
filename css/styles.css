@@ -153,7 +153,7 @@ body {
   gap: 0;
 }
 
-/* ── Right column: Blog, the contact icons, then Resume ── */
+/* ── Right column: Blog, Resume, then the contact icons ── */
 .social-col {
   grid-column: 3;
   grid-row: 4 / 7;
