@@ -64,6 +64,11 @@
 .social-link:hover          { filter: brightness(0.9); }
 .social-link:hover span     { letter-spacing: 0.22em; transform: translateY(-3px); }
 
+/* ── Contact icons — lift and change color ── */
+.icon-link                  { transition: color 0.15s ease, transform 0.18s ease; }
+.icon-link:hover,
+.icon-link:focus-visible    { color: var(--accent, var(--white)); transform: translateY(-3px); }
+
 /* ── Flag text — Nigeria (green-white-green) ── */
 .country              { white-space: nowrap; cursor: default; }
 

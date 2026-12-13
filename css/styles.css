@@ -141,7 +141,7 @@ body {
 /* ── Experience ── */
 .experience {
   grid-column: 2;
-  grid-row: 3 / 7;
+  grid-row: 2 / 7;
   min-height: 0;
   background: var(--bg, var(--white));
   color: var(--fg, var(--black));
@@ -153,7 +153,7 @@ body {
   gap: 0;
 }
 
-/* ── Social column ── */
+/* ── Right column: Blog, the contact icons, then Resume ── */
 .social-col {
   grid-column: 3;
   grid-row: 4 / 7;
@@ -182,51 +182,40 @@ body {
   letter-spacing: 0.12em;
 }
 
-.github {
+/* GitHub, LinkedIn and email share one box, as icons. */
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(1.25rem, 2.5vw);
+  min-height: var(--link-min);
   background: var(--bg, var(--black));
 }
 
-.github span {
+.icon-link {
+  display: flex;
   color: var(--fg, var(--yellow));
 }
 
-.linkedin {
-  background: var(--bg, var(--yellow));
-}
-
-.linkedin span {
-  color: var(--fg, var(--black));
-}
-
-.email {
-  background: var(--bg, var(--red));
-}
-
-.email span {
-  color: var(--fg, var(--white));
-}
-
-/* ── Resume and Blog, side by side above Experience ── */
-.top-links {
-  grid-column: 2;
-  grid-row: 2;
-  display: flex;
-  gap: var(--gap);
-}
-
-.resume {
-  background: var(--bg, var(--blue));
-}
-
-.resume span {
-  color: var(--fg, var(--white));
+.icon-link svg {
+  width: max(1.6rem, 2.6vw);
+  height: max(1.6rem, 2.6vw);
+  fill: currentColor;
 }
 
 .blog {
-  background: var(--bg, var(--red));
+  background: var(--bg, var(--yellow));
 }
 
 .blog span {
+  color: var(--fg, var(--black));
+}
+
+.resume {
+  background: var(--bg, var(--red));
+}
+
+.resume span {
   color: var(--fg, var(--white));
 }
 
@@ -593,7 +582,6 @@ body {
   .about,
   .projects,
   .experience,
-  .top-links,
   .social-col {
     grid-column: unset;
     grid-row: unset;
@@ -621,7 +609,6 @@ body {
     margin-top: 1rem;
   }
 
-  .top-links,
   .social-col {
     display: flex;
     flex-direction: column;
@@ -629,7 +616,8 @@ body {
     background: transparent;
   }
 
-  .social-link {
+  .social-link,
+  .social-icons {
     flex: 0 0 auto;
     min-height: 58px;
   }
