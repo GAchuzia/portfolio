@@ -52,6 +52,28 @@
     });
   }
 
+  // The titles under the name. Each shuffle shows three different ones, kept to 34 characters
+  // so the line never wraps on a phone.
+  var TITLES = [
+    'ENGINEER', 'DESIGNER', 'HACKER', 'DEVELOPER', 'BUILDER', 'TINKERER', 'DEBUGGER', 'SYSTEMS NERD',
+    'NEOVIM USER', 'WRITER', 'BOOKWORM', 'VOLLEYBALLER', 'JOKESTER', 'PI RECITER', 'MATHLETE'
+  ];
+  var MAX_TAGLINE = 34;
+  var tagline = document.querySelector('.hero .tagline');
+
+  function shuffleTitles() {
+    if (!tagline) return;
+    var current = tagline.textContent;
+    var next = current;
+    while (next === current || next.length > MAX_TAGLINE) {
+      var pool = TITLES.slice();
+      var picked = [];
+      for (var i = 0; i < 3; i++) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      next = picked.join(' \u00b7 ');
+    }
+    tagline.textContent = next;
+  }
+
   function apply(choice) {
     SECTIONS.forEach(function (section, i) {
       var pair = PAIRS[choice[i]];
@@ -89,6 +111,7 @@
 
     apply(choice);
     shuffleBoard();
+    shuffleTitles();
   }
 
   // First-time visitors see the default colors, and every visit after that starts with new ones.
