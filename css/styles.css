@@ -331,12 +331,12 @@ body {
   font-family: var(--mono);
   font-size: var(--text-size);
   line-height: 1.65;
-  padding: 1.25rem 0 1.4rem;
+  padding: 0.75rem 0 0.9rem;
 }
 
 .exp-list li {
   line-height: 1.6;
-  padding: 1.5rem 0 1.75rem;
+  padding: 1rem 0 1.25rem;
 }
 
 .project-list li:first-child,
@@ -609,7 +609,7 @@ body {
   text-underline-offset: 0.2em;
 }
 
-.internship + .internship { margin-top: 1.5rem; }
+.internship + .internship { margin-top: 1rem; }
 .entry-meta {
   display: flex;
   align-items: baseline;
