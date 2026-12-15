@@ -596,7 +596,7 @@ body {
 }
 
 .exp-list .company {
-  font-size: max(1.2rem, 1.25em);
+  font-size: max(1.2rem, 1.5em);
   line-height: 1.35;
   font-weight: 400;
   overflow-wrap: anywhere;
