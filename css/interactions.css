@@ -21,7 +21,7 @@
 /* ── Transitions ── */
 .social-link            { transition: filter 0.15s ease; }
 .social-link span       { display: inline-block; transition: letter-spacing 0.2s ease, transform 0.18s ease; }
-.project-list li a      { transition: color 0.15s ease, border-color 0.15s ease; }
+.project-list li a      { display: inline-block; transition: color 0.15s ease, border-color 0.15s ease; }
 .pi-retry               { transition: background 0.15s ease, color 0.15s ease; }
 .game-pick, .ttt-again  { transition: background 0.15s ease, color 0.15s ease; }
 .word-reveal            { transition: background 0.15s ease, color 0.15s ease; }
@@ -45,6 +45,7 @@
 
 /* ── Footer quote link ── */
 .footer .quote a {
+  display: inline-block;
   color: inherit;
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent);
@@ -96,4 +97,14 @@
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.about a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); animation: bounce 0.5s ease-out; }
+.about a:hover { color: var(--accent, var(--yellow)); border-color: var(--accent, var(--yellow)); }
+
+.about a:hover,
+.project-list li a:hover,
+.footer .quote a:hover { animation: bounce 0.5s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about a:hover,
+  .project-list li a:hover,
+  .footer .quote a:hover { animation: none; }
+}
