@@ -54,10 +54,8 @@ body {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr 0.72fr;
-  /* Each link row is 14.6vh, the height the links had when three of them shared one row, so every
-     link is the same height. The row between them fills the rest of the window but never gets
-     shorter than its content, so the page grows instead of cutting text off. */
-  grid-template-rows: auto var(--link-row) minmax(min-content, 1fr) repeat(3, var(--link-row));
+  min-height: 0;
+  grid-template-rows: auto var(--link-row) minmax(0, 1fr) repeat(3, var(--link-row));
   gap: var(--gap);
   background: var(--black);
 }
@@ -118,8 +116,10 @@ body {
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(0.35rem, 0.9vh, 1rem);
+  min-height: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
 }
 
 /* ── Projects ── */
@@ -135,7 +135,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   gap: 0;
-  overflow: visible;
+  overflow: hidden;
 }
 
 /* ── Experience ── */
@@ -148,8 +148,8 @@ body {
   text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 0;
 }
 
@@ -268,22 +268,82 @@ body {
   color: var(--fg, var(--white));
 }
 
-.project-list {
+.projects-main > .cell-header,
+.experience > .cell-header,
+.about > .cell-header {
+  flex-shrink: 0;
+  font-weight: 400;
+  text-align: center;
+  padding: 0.25rem 0 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+  scrollbar-color: currentColor transparent;
+  padding: 0 0.65rem;
+  text-align: center;
+}
+
+.panel-scroll::-webkit-scrollbar { width: 5px; }
+.panel-scroll::-webkit-scrollbar-thumb { background: currentColor; }
+
+.panel-scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.about-copy {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(0.35rem, 0.9vh, 1rem);
+  padding-top: 0.5rem;
+}
+
+.scroll-cue {
+  flex-shrink: 0;
+  visibility: hidden;
+  padding-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.project-list,
+.exp-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.3rem, 0.85vh, 1.1rem);
   width: 100%;
-  max-width: 90%;
-  margin: 0 auto;
 }
 
-.project-list li {
+.project-list li,
+.exp-list li {
+  flex-shrink: 0;
   font-family: var(--mono);
   font-size: var(--text-size);
-  color: var(--fg, var(--white));
-  line-height: 1.6;
+  line-height: 1.65;
+  padding: 1.25rem 0 1.4rem;
 }
+
+.exp-list li {
+  line-height: 1.6;
+  padding: 1.5rem 0 1.75rem;
+}
+
+.project-list li:first-child,
+.exp-list li:first-child { padding-top: 0.5rem; }
+
+.project-list a { white-space: nowrap; }
+.entry-stack { margin-top: 0.8rem; font-size: 0.8em; line-height: 1.7; }
 
 .project-list li a {
   color: var(--fg, var(--white));
@@ -292,6 +352,7 @@ body {
 }
 
 .fun-panel {
+  flex-shrink: 0;
   width: calc(100% + 2 * var(--cell-px));
   margin: 0 calc(-1 * var(--cell-px)) calc(-1 * var(--cell-py));
   background: var(--bg, var(--black));
@@ -307,15 +368,11 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
   min-height: 0;
   overflow: hidden;
-  padding-bottom: clamp(0.4rem, 0.8vh, 1rem);
-}
-
-.projects-main .cell-header {
-  margin-bottom: clamp(0.4rem, 0.8vh, 1.1rem);
+  padding-bottom: 1.1rem;
 }
 
 .fun-panel .cell-header {
@@ -538,24 +595,28 @@ body {
   border: 0;
 }
 
-.exp-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.3rem, 0.85vh, 1.2rem);
-  width: 100%;
+.exp-list .company {
+  font-size: clamp(1.2rem, 1.55vw, 1.375rem);
+  line-height: 1.35;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.65rem;
 }
 
-.exp-list li {
-  font-family: var(--mono);
-  font-size: var(--text-size);
-  color: var(--fg, var(--black));
-  line-height: 1.6;
+.exp-list a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-.exp-list li .company {
-  font-weight: 700;
+.internship + .internship { margin-top: 1.5rem; }
+.entry-date {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
 }
+.entry-description { margin-top: 0.5rem; }
 
 .italic {
   font-style: italic;
@@ -563,6 +624,8 @@ body {
 
 /* ── About: most text in the narrowest column, so on desktop its lines sit closer together ── */
 @media (min-width: 701px) {
+  .portfolio { height: max(780px, calc(100dvh - 2 * var(--gap))); }
+
   .about .body-text {
     line-height: 1.5;
   }
@@ -590,10 +653,17 @@ body {
     overflow: visible;
   }
 
-  .projects,
-  .experience {
-    justify-content: flex-start;
+  .projects-main,
+  .experience,
+  .about { padding-top: 0.5rem; }
+
+  .panel-scroll {
+    overflow: visible;
+    padding: 0;
+    scrollbar-gutter: auto;
   }
+
+  .scroll-cue { display: none; }
 
   .projects {
     display: block;

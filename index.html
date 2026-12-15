@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20">
+  <link rel="stylesheet" href="css/styles.css?v=22">
   <link rel="stylesheet" href="css/interactions.css?v=17">
 </head>
 
@@ -32,40 +32,53 @@
     <div class="grid">
 
       <div class="cell hero">
-        <h1><button class="name-shuffle" type="button" title="Shuffle the colors!" aria-label="Grant Achuzia"><span class="name-letter">G</span><span class="name-letter">R</span><span class="name-letter">A</span><span class="name-letter">N</span><span class="name-letter">T</span> <span class="name-letter">A</span><span class="name-letter">C</span><span class="name-letter">H</span><span class="name-letter">U</span><span class="name-letter">Z</span><span class="name-letter">I</span><span class="name-letter">A</span></button></h1>
+        <h1><button class="name-shuffle" type="button" title="Shuffle colors" aria-label="Grant Achuzia"><span class="name-letter">G</span><span class="name-letter">R</span><span class="name-letter">A</span><span class="name-letter">N</span><span class="name-letter">T</span> <span class="name-letter">A</span><span class="name-letter">C</span><span class="name-letter">H</span><span class="name-letter">U</span><span class="name-letter">Z</span><span class="name-letter">I</span><span class="name-letter">A</span></button></h1>
         <div class="tagline">ENGINEER &middot; DESIGNER &middot; HACKER</div>
       </div>
 
-      <div class="cell about">
-        <div class="cell-header">ABOUT</div>
-        <p class="body-text">
-          I'm Chukwudubanyi <span class="italic funny-link">[Choo-koo-doo-bahn-yee]</span>
-          Grant Achuzia. Born in <span class="country nigeria"><span class="flag-part">Ni</span>ge<span class="flag-part">ria</span></span>, grew up in <span class="country canada"><span class="flag-part">Ca</span>na<span class="flag-part">da</span></span>.
-        </p>
-        <p class="body-text">
-          Computer Systems Engineering @ Carleton University
-        </p>
-        <p class="body-text">
-          Outside of work, I love to <a href="https://www.goodreads.com/en/book/show/944073.The_Blade_Itself" target="_blank" rel="noopener noreferrer">read</a>, play volleyball,
-          and despite my best efforts, code
-        </p>
-        <p class="body-text">
-          I can even be <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">funny</a> sometimes</p>
-      </div>
+      <section class="cell about" aria-labelledby="about-title">
+        <h2 class="cell-header" id="about-title">ABOUT</h2>
+        <div class="panel-scroll" role="region" aria-labelledby="about-title" tabindex="0">
+          <div class="about-copy">
+            <p class="body-text">
+              I'm Chukwudubanyi <span class="italic funny-link">[Choo-koo-doo-bahn-yee]</span>
+              Grant Achuzia. Born in <span class="country nigeria"><span class="flag-part">Ni</span>ge<span class="flag-part">ria</span></span>, grew up in <span class="country canada"><span class="flag-part">Ca</span>na<span class="flag-part">da</span></span>.
+            </p>
+            <p class="body-text">
+              Computer Systems Engineering @ Carleton University
+            </p>
+            <p class="body-text">
+              Outside of work, I love to <a href="https://www.goodreads.com/en/book/show/944073.The_Blade_Itself" target="_blank" rel="noopener noreferrer">read</a>, play volleyball,
+              and despite my best efforts, code
+            </p>
+            <p class="body-text">
+              I can even be <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">funny</a> sometimes
+            </p>
+          </div>
+        </div>
+        <p class="scroll-cue" aria-hidden="true">More ↓</p>
+      </section>
 
       <div class="cell projects">
         <div class="projects-main">
-          <div class="cell-header">PROJECTS</div>
-          <ul class="project-list">
-            <li>
-              <a href="https://github.com/GAchuzia/cu-bytes" target="_blank" rel="noopener noreferrer">cu-bytes</a>
-              - AI food scanning app for Carleton University
-            </li>
-            <li>
-              <a href="https://github.com/GAchuzia/gachuvim" target="_blank" rel="noopener noreferrer">gachuvim</a>
-              - My custom Neovim setup
-            </li>
-          </ul>
+          <h2 class="cell-header" id="projects-title">PROJECTS</h2>
+          <div class="panel-scroll" role="region" aria-labelledby="projects-title" tabindex="0">
+            <ul class="project-list">
+              <li>
+                <p><a href="https://github.com/GAchuzia/cu-bytes" target="_blank" rel="noopener noreferrer">cu-bytes</a> - AI food scanning app for Carleton University</p>
+                <p class="entry-stack">React Native · Flask · PyTorch · Azure</p>
+              </li>
+              <li>
+                <p><a href="https://github.com/ruby/ruby/pulls?q=is%3Apr+author%3AGAchuzia" target="_blank" rel="noopener noreferrer">Ruby ZJIT</a> - Contributions to Ruby's just-in-time compiler, focused on how it tracks types</p>
+                <p class="entry-stack">Rust · Ruby</p>
+              </li>
+              <li>
+                <p><a href="https://github.com/GAchuzia/gachuvim" target="_blank" rel="noopener noreferrer">gachuvim</a> - My custom Neovim setup</p>
+                <p class="entry-stack">Lua · Neovim</p>
+              </li>
+            </ul>
+          </div>
+          <p class="scroll-cue" aria-hidden="true">More ↓</p>
         </div>
 
         <section class="fun-panel" data-pi-game>
@@ -105,31 +118,51 @@
         </section>
       </div>
 
-      <div class="cell experience">
-        <div class="cell-header">EXPERIENCE</div>
-        <ul class="exp-list">
-          <li>
-            <div class="company">Shopify</div>
-            Software Engineering Intern
-          </li>
-          <li>
-            <div class="company">Lumentum</div>
-            System Software &amp; Design Verification Intern
-          </li>
-          <li>
-            <div class="company">Maintenance Drone Co.</div>
-            Software Engineering Intern
-          </li>
-          <li>
-            <div class="company">RBC Borealis Let's SOLVE it Program</div>
-            Engineering Intern
-          </li>
-          <li>
-            <div class="company">Roof Maintenance Solutions</div>
-            Software Engineering Intern
-          </li>
-        </ul>
-      </div>
+      <section class="cell experience" aria-labelledby="experience-title">
+        <h2 class="cell-header" id="experience-title">EXPERIENCE</h2>
+        <div class="panel-scroll" role="region" aria-labelledby="experience-title" tabindex="0">
+          <ul class="exp-list">
+            <li>
+              <h3 class="company">Shopify</h3>
+              <p class="entry-role">Software Engineering Intern</p>
+              <p class="entry-date">SEP – DEC 2026</p>
+              <p class="entry-description">Launched Google Pay for Shopify merchants in all of France</p>
+            </li>
+            <li>
+              <h3 class="company">Lumentum</h3>
+              <div class="internship">
+                <p class="entry-role">Design Verification Engineer Intern</p>
+                <p class="entry-date">MAY – AUG 2025</p>
+                <p class="entry-description">Built custom reporting tools for optical circuit switches</p>
+              </div>
+              <div class="internship">
+                <p class="entry-role">System Software Engineer Intern</p>
+                <p class="entry-date">JAN – APR 2025</p>
+                <p class="entry-description">Set up and ran automated tests for industrial lasers</p>
+              </div>
+            </li>
+            <li>
+              <h3 class="company">Maintenance Drone Co.</h3>
+              <p class="entry-role">Software Engineering Intern</p>
+              <p class="entry-date">MAY – DEC 2024</p>
+              <p class="entry-description">Built an automatic flight planner for drones</p>
+            </li>
+            <li>
+              <h3 class="company">RBC Borealis</h3>
+              <p class="entry-role">Engineering Intern</p>
+              <p class="entry-date">FEB – APR 2023</p>
+              <p class="entry-description"><a href="https://github.com/linguini1/EduEval" target="_blank" rel="noopener noreferrer">Let's SOLVE it Program</a></p>
+            </li>
+            <li>
+              <h3 class="company">Roof Maintenance Solutions</h3>
+              <p class="entry-role">Software Engineering Intern</p>
+              <p class="entry-date">MAY 2022 – DEC 2023</p>
+              <p class="entry-description">Worked on automating roofing reports</p>
+            </li>
+          </ul>
+        </div>
+        <p class="scroll-cue" aria-hidden="true">More ↓</p>
+      </section>
 
       <div class="social-col">
         <a href="/blog/" class="social-link blog">
@@ -160,6 +193,7 @@
   </div>
 
   <script src="js/colors.js?v=23"></script>
+  <script src="js/panel-scroll.js?v=1" defer></script>
   <script src="js/quotes.js?v=12" defer></script>
   <script src="js/pi-game.js?v=11" defer></script>
   <script src="js/game-picker.js?v=1" defer></script>
