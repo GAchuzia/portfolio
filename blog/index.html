@@ -1,27 +1,21 @@
 ---
 layout: blog
-title: Blog
+title: Writing
 description: Posts by Grant Achuzia.
 ---
-<header class="page-head" data-section>
-  <h1 class="visually-hidden">Blog</h1>
-  <p class="meta">{{ site.posts.size }} {% if site.posts.size == 1 %}POST{% else %}POSTS{% endif %} &middot; <a href="/feed.xml">RSS</a></p>
-</header>
-
-<ul class="post-list" data-section>
+<h1 class="visually-hidden">Writing</h1>
+<section class="posts" aria-labelledby="posts-title">
+  <h2 id="posts-title" class="visually-hidden">Posts</h2>
   {%- for post in site.posts %}
-  <li>
-    <a href="{{ post.url }}">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y · %-I:%M %p" | upcase }}</time>
-      <span class="post-text">
-        <span class="title">{{ post.title }}</span>
-        {%- if post.description %}
-        <span class="summary">{{ post.description }}</span>
-        {%- endif %}
-      </span>
-    </a>
-  </li>
+  <article class="post-entry">
+    <p class="eyebrow"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+    <h3>{{ post.title | escape }}</h3>
+    {%- if post.description %}
+    <p>{{ post.description | escape }}</p>
+    {%- endif %}
+    <a class="read-link" href="{{ post.url }}">Read post <span aria-hidden="true">→</span></a>
+  </article>
   {%- else %}
-  <li class="empty">No posts yet.</li>
+  <p>No posts yet.</p>
   {%- endfor %}
-</ul>
+</section>
