@@ -1,3 +1,1 @@
-# GAchuzia's [Portfolio Website](https://gachuzia.com/)
-
-Some me-related info!
+[![Grant Achuzia. Rotating portfolio colors and titles.](assets/portfolio-banner.gif)](https://gachuzia.com/)
